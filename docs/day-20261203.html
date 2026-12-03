@@ -1,0 +1,260 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>社会热点日报 · 2026-12-03 周四</title>
+<style>
+:root{--paper:#faf8f3;--ink:#1b1a17;--muted:#6f6a60;--line:#ded7c9;
+ --rule:#c7bda9;--accent:#b23a24;--hover:#f3eee3}
+*{box-sizing:border-box}
+body{margin:0;padding:0 20px 64px;background:var(--paper);color:var(--ink);
+ font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+ -webkit-font-smoothing:antialiased;
+ display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:36px;
+ align-items:start}
+body > .wb-nav{grid-column:1 / -1;width:auto;margin-left:0}
+body > .wrap{grid-column:2}
+body > .wb-sidebar{grid-column:1;grid-row:2;position:sticky;top:76px}
+.wrap{max-width:none;margin:0 auto;width:100%}
+.serif{font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+ flex-wrap:wrap;margin-top:36px;padding:20px 0 16px;
+ border-top:4px double var(--ink);border-bottom:1px solid var(--rule)}
+.kicker{margin:0 0 10px;font-size:10px;letter-spacing:.34em;color:var(--accent)}
+.masthead h1{margin:0;font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+ font-size:44px;font-weight:600;letter-spacing:.14em;line-height:1.12}
+.issue{text-align:right;font-size:11px;color:var(--muted);line-height:1.9;white-space:nowrap}
+.issue b{display:block;font-family:Georgia,serif;font-size:21px;font-weight:400;
+ letter-spacing:.06em;color:var(--ink)}
+.dateline{display:flex;gap:26px;flex-wrap:wrap;padding:11px 0;font-size:11px;
+ letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line)}
+.dateline b{color:var(--ink);font-weight:500}
+.stats{display:flex;flex-wrap:wrap;padding:20px 0 22px;margin-bottom:8px;
+ border-bottom:1px solid var(--rule)}
+.stat{flex:1;min-width:132px;padding:0 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{display:block;font-family:Georgia,serif;font-size:34px;font-weight:400;line-height:1.1}
+.stat span{display:block;margin-top:4px;font-size:10px;letter-spacing:.18em;color:var(--muted)}
+h2{margin:46px 0 0;padding-bottom:10px;border-bottom:2px solid var(--ink);
+ font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+ font-size:21px;font-weight:600;letter-spacing:.08em}
+h2 .en{float:right;font:400 10px/2.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.22em;color:var(--muted)}
+.lede{margin:10px 0 20px;font-size:12px;color:var(--muted)}
+.focus-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.focus-head h2{flex:1}
+.filter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);
+ white-space:nowrap}
+.filter select{font:inherit;font-size:12px;color:var(--ink);background:var(--paper);
+ border:1px solid var(--rule);border-radius:6px;padding:5px 10px;cursor:pointer}
+.filter select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+tr[data-href]{cursor:pointer}
+tr[data-href]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.focus{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1px solid var(--rule)}
+.focus article{padding:24px 22px 26px;border-left:1px solid var(--line)}
+.focus article:first-child{border-left:none;padding-left:0}
+.focus .no{font-family:Georgia,serif;font-size:11px;letter-spacing:.16em;color:var(--accent)}
+.focus h3{margin:12px 0 14px;font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+ font-size:17px;font-weight:600;line-height:1.45}
+.focus article:first-child h3{font-size:27px;line-height:1.35}
+.focus h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.focus h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.focus .meta{font-size:11px;letter-spacing:.05em;color:var(--muted)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+th{padding:10px;text-align:left;white-space:nowrap;font-weight:400;font-size:10px;
+ letter-spacing:.18em;color:var(--muted);border-bottom:1px solid var(--ink)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:var(--hover)}
+.rank-section{position:relative}
+.rank-section h2{position:sticky;top:var(--nav-h,52px);z-index:6;background:var(--paper)}
+.rank-section thead th{position:sticky;top:calc(var(--nav-h,52px) + var(--head-h,42px));z-index:5;background:var(--paper)}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--accent)}
+th.sortable:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+th.sortable::after{content:"";display:inline-block;width:9px;margin-left:3px;font-size:9px}
+th.sortable[data-dir="asc"]::after{content:"▲";color:var(--accent)}
+th.sortable[data-dir="desc"]::after{content:"▼";color:var(--accent)}
+td.rank{width:46px;font-family:Georgia,serif;font-size:18px;color:var(--accent)}
+td.topic{line-height:1.5}
+td.topic a{color:var(--ink);text-decoration:none}
+td.topic a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+td.num{text-align:right;white-space:nowrap;color:var(--muted);font-family:Georgia,serif}
+.tag{display:inline-block;margin:1px 4px 1px 0;padding:1px 6px;font-size:10px;
+ letter-spacing:.04em;color:var(--muted);border:1px solid var(--line)}
+.bars{padding:8px 0 4px}
+.bar{display:flex;align-items:center;gap:14px;padding:6px 0;font-size:12px}
+.bar .nm{width:96px;flex:none}
+.bar .track{display:block;flex:1;height:4px;background:#eae2d4}
+.bar .fill{display:block;height:4px;background:var(--accent)}
+.bar .v{width:92px;flex:none;text-align:right;color:var(--muted);font-family:Georgia,serif}
+.empty{padding:26px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:54px;
+ padding-top:14px;border-top:3px double var(--ink);font-size:11px;
+ letter-spacing:.04em;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.masthead,.stats,.focus{animation:rise .55s ease both}
+.stats{animation-delay:.09s}.focus{animation-delay:.17s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:900px){
+ body{display:block;padding:0 20px 64px}
+ body > .wrap{width:100%}
+ body > .wb-sidebar{position:static;margin-top:48px}
+ .wrap{max-width:900px;margin:0 auto}
+}
+@media(max-width:760px){
+ body{padding:0 14px 44px}
+ .masthead h1{font-size:30px}
+ .issue{text-align:left}
+ .focus{grid-template-columns:1fr}
+ .focus article{border-left:none;border-top:1px solid var(--line);padding:18px 0}
+ .focus article:first-child{border-top:none}
+ .focus article:first-child h3{font-size:21px}
+ .stat{min-width:50%;padding:10px 14px;border-left:none}
+ .stat b{font-size:26px}
+ .hide{display:none}
+ .bar .nm{width:76px}.bar .v{width:76px}
+}
+@media print{body{background:#fff}.masthead,.stats,.focus{animation:none}
+ a{color:#000}tbody tr:hover td{background:transparent}}
+</style>
+<style data-wb-nav>
+.wb-nav{position:sticky;top:0;z-index:100;width:100vw;margin-left:calc(50% - 50vw);
+box-sizing:border-box;background:rgba(250,248,243,.28);
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(0,0,0,.06);
+box-shadow:0 4px 18px rgba(2,6,23,.05);
+font:13px/1.5 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wb-nav-inner{max-width:1200px;margin:0 auto;padding:.6rem 1rem;
+display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.wb-nav a.wb-nav-brand{font-weight:700;font-size:1.05rem;color:#1b1a17;
+text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.wb-nav-links{display:flex;gap:2px;flex-wrap:wrap;align-items:center;padding:4px;
+border:1px solid rgba(0,0,0,.06);border-radius:999px;
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wb-nav a.wb-nav-link{color:#4a4d58;text-decoration:none;padding:6px 16px;
+font-size:.88rem;border-radius:999px;white-space:nowrap;
+transition:color 200ms ease,background 200ms ease,transform 200ms ease}
+.wb-nav a.wb-nav-link:hover{color:#111;background:rgba(255,255,255,.85);text-decoration:none}
+.wb-nav a.wb-nav-link.is-active{color:#fff;background:#6366F1;font-weight:700;
+transform:scale(1.06);box-shadow:0 2px 12px rgba(99,102,241,.35)}
+body{overflow-x:clip}
+@keyframes wb-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body > .wrap{animation:wb-enter .3s ease-out both}
+@media(prefers-reduced-motion:reduce){body > .wrap{animation:none}}
+@media(max-width:600px){.wb-nav-inner{padding:.5rem .7rem;flex-wrap:wrap}
+.wb-nav a.wb-nav-link{padding:5px 10px;font-size:.8rem}}
+</style><style data-wb-arch>
+.wb-sidebar{margin:0;padding:14px 0 0;border-top:1px solid #d8d3c8;
+font:13px/1.6 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wb-sidebar .wb-arch{max-width:none}
+.wb-arch{font:13px/1.6 "Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wb-arch-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:12px}
+.wb-arch h2{margin:0;padding:0;border:0;font-size:16px;font-weight:600;color:inherit;
+letter-spacing:0;font-family:inherit}
+.wb-arch a.wb-arch-all{font-size:12px;color:#6366F1;text-decoration:none;white-space:nowrap}
+.wb-arch a.wb-arch-all:hover{text-decoration:underline}
+.wb-arch-list{display:flex;flex-direction:column;gap:4px}
+.wb-arch-list a{display:block;padding:6px 11px;border:1px solid #e3ded2;border-radius:8px;
+background:rgba(255,255,255,.6);color:#4a4d58;text-decoration:none;font-size:12.5px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-arch-list a:hover{border-color:#6366F1;color:#6366F1;text-decoration:none;background:#fff}
+.wb-arch-list a.is-current{background:#6366F1;border-color:#6366F1;color:#fff}
+.wb-arch-empty{color:#6b675f;font-size:12px}
+@media(max-width:600px){.wb-arch h2{font-size:14px}}
+</style></head><body><nav class="wb-nav" aria-label="站点导航"><div class="wb-nav-inner"><a class="wb-nav-brand" href="/">Lovejiao</a><div class="wb-nav-links"><a class="wb-nav-link" href="/">首页</a><a class="wb-nav-link is-active" href="/hotspot-radar/" aria-current="page">社会热点日报</a><a class="wb-nav-link" href="/hotspot-radar/digest.html">热点信息差</a><a class="wb-nav-link" href="/hotspot-radar/archive.html">往期归档</a></div></div></nav><div class="wrap"><header class="masthead"><div><p class="kicker">DAILY PUBLIC ATTENTION DIGEST</p><h1>社会热点日报</h1></div><div class="issue"><b>2026-12-03 周四</b>统计周期 2026-12-03 00:00 ~ 23:59<br>每日更新 · 云端生成</div></header><div class="dateline"><span>数据源 <b>11 个公开热榜平台</b></span><span>生成于 <b>2026-12-03 23:18</b></span><span>今日收录 <b>247</b> 个话题</span></div><div class="stats"><div class="stat"><b>1</b><span>采集批次</span></div><div class="stat"><b>254</b><span>原始条目</span></div><div class="stat"><b>247</b><span>去重话题</span></div><div class="stat"><b>11</b><span>覆盖平台</span></div></div><div class="focus-head"><h2>今日焦点<span class="en">Editor's pick</span></h2><label class="filter"><span>筛选主题</span><select id="cat-filter"><option value="all">全部话题</option><option value="国际·外交">国际·外交</option><option value="科技·AI">科技·AI</option><option value="财经">财经</option><option value="社会民生">社会民生</option><option value="体育·娱乐">体育·娱乐</option><option value="其他">其他</option></select></label></div><p class="lede">按出现次数、跨平台覆盖与最佳排名综合排序，取前三条。可用右上角下拉按主题筛选，焦点与下方榜单联动。</p><div class="focus"><article data-cat="其他"><div class="no">焦点 01</div><h3><a href="https://www.toutiao.com/trending/7714674896651075603/" target="_blank" rel="noopener noreferrer">湖南省委原书记沈晓明被查</a></h3><div class="meta">其他 · 出现 3 次 · 3 个平台 · 最佳第 2 名</div></article><article data-cat="科技·AI"><div class="no">焦点 02</div><h3><a href="https://www.toutiao.com/trending/7714661238466154038/" target="_blank" rel="noopener noreferrer">DeepSeek交出国产芯片最需要的命脉</a></h3><div class="meta">科技·AI · 出现 2 次 · 2 个平台 · 最佳第 1 名</div></article><article data-cat="其他"><div class="no">焦点 03</div><h3><a href="https://www.thepaper.cn/newsDetail_forward_34607132" target="_blank" rel="noopener noreferrer">习近平和彭丽媛同金正恩夫妇茶叙</a></h3><div class="meta">其他 · 出现 2 次 · 2 个平台 · 最佳第 1 名</div></article></div><section class="rank-section"><h2 id="rank-head">热度榜单<span class="en">Ranking</span></h2><p class="lede">点击话题所在整行即可跳转原榜单；点击列表头可排序，再点一次反转方向。向下滚动时标题与表头会吸附在页面顶部。</p><table class="sortable" id="ranking"><thead><tr><th class="sortable" data-col="0" data-type="num" data-first="asc" title="按序号排序">序</th><th class="sortable" data-col="1" data-type="text" data-first="asc" title="按话题名称排序">话题</th><th class="sortable" data-col="2" data-type="num" data-first="desc" title="按出现次数排序">出现</th><th class="sortable" data-col="3" data-type="num" data-first="desc" title="按上榜平台数排序">上榜平台</th><th class="sortable" data-col="4" data-type="num" data-first="asc" title="按最佳排名排序">最佳</th><th class="sortable hide" data-col="5" data-type="text" data-first="asc" title="按首次出现时间排序">首次出现</th></tr></thead><tbody><tr data-cat='其他' data-href='https://www.baidu.com/s?wd=%E6%B2%88%E6%99%93%E6%98%8E%E8%A2%AB%E6%9F%A5'><td class='rank' data-v='4'>4</td><td class='topic' data-v='沈晓明被查'><a href="https://www.baidu.com/s?wd=%E6%B2%88%E6%99%93%E6%98%8E%E8%A2%AB%E6%9F%A5" target="_blank" rel="noopener noreferrer">沈晓明被查</a></td><td class='num' data-v='2'>2</td><td data-v='2'><span class="tag">微博</span><span class="tag">百度热搜</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.toutiao.com/trending/7713789016864636970/'><td class='rank' data-v='5'>5</td><td class='topic' data-v='“股神”巴菲特去世'><a href="https://www.toutiao.com/trending/7713789016864636970/" target="_blank" rel="noopener noreferrer">“股神”巴菲特去世</a></td><td class='num' data-v='2'>2</td><td data-v='2'><span class="tag">今日头条</span><span class="tag">抖音</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.toutiao.com/trending/7714648189894557750/'><td class='rank' data-v='6'>6</td><td class='topic' data-v='“金沙江畔有人偷拆成昆铁路”不实'><a href="https://www.toutiao.com/trending/7714648189894557750/" target="_blank" rel="noopener noreferrer">“金沙江畔有人偷拆成昆铁路”不实</a></td><td class='num' data-v='2'>2</td><td data-v='2'><span class="tag">今日头条</span><span class="tag">百度热搜</span></td><td class='num' data-v='11'>11</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://wallstreetcn.com/articles/3787134'><td class='rank' data-v='7'>7</td><td class='topic' data-v='“股神”巴菲特逝世，终年96岁'><a href="https://wallstreetcn.com/articles/3787134" target="_blank" rel="noopener noreferrer">“股神”巴菲特逝世，终年96岁</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">华尔街见闻</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.thepaper.cn/newsDetail_forward_34605872'><td class='rank' data-v='8'>8</td><td class='topic' data-v='“股神”沃伦·巴菲特去世，终年96岁'><a href="https://www.thepaper.cn/newsDetail_forward_34605872" target="_blank" rel="noopener noreferrer">“股神”沃伦·巴菲特去世，终年96岁</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">澎湃新闻</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.douyin.com/hot/2776774'><td class='rank' data-v='9'>9</td><td class='topic' data-v='东部战区就东海战备巡航发声'><a href="https://www.douyin.com/hot/2776774" target="_blank" rel="noopener noreferrer">东部战区就东海战备巡航发声</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">抖音</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='社会民生' data-href='https://www.cls.cn/detail/2550862'><td class='rank' data-v='10'>10</td><td class='topic' data-v='中共中央办公厅 国务院办公厅关于深入推进基础教育高质量发展的意见'><a href="https://www.cls.cn/detail/2550862" target="_blank" rel="noopener noreferrer">中共中央办公厅 国务院办公厅关于深入推进基础教育高质量发展的意见</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">财联社</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://s.weibo.com/weibo?q=%E5%8D%8E%E4%B8%BA6%E4%B8%87%E5%91%98%E5%B7%A5%E5%B7%A5%E8%B5%84%E5%8D%87%E4%B8%80%E7%AD%89&amp;t=31&amp;band_rank=1&amp;Refer=top'><td class='rank' data-v='11'>11</td><td class='topic' data-v='华为6万员工工资升一等'><a href="https://s.weibo.com/weibo?q=%E5%8D%8E%E4%B8%BA6%E4%B8%87%E5%91%98%E5%B7%A5%E5%B7%A5%E8%B5%84%E5%8D%87%E4%B8%80%E7%AD%89&amp;t=31&amp;band_rank=1&amp;Refer=top" target="_blank" rel="noopener noreferrer">华为6万员工工资升一等</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">微博</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://www.baidu.com/s?wd=%E5%8D%8E%E4%B8%BA%E8%B6%856.1%E4%B8%87%E5%90%8D%E5%91%98%E5%B7%A5%E5%B7%A5%E8%B5%84%E5%8D%87%E4%B8%80%E7%AD%89'><td class='rank' data-v='12'>12</td><td class='topic' data-v='华为超6.1万名员工工资升一等'><a href="https://www.baidu.com/s?wd=%E5%8D%8E%E4%B8%BA%E8%B6%856.1%E4%B8%87%E5%90%8D%E5%91%98%E5%B7%A5%E5%B7%A5%E8%B5%84%E5%8D%87%E4%B8%80%E7%AD%89" target="_blank" rel="noopener noreferrer">华为超6.1万名员工工资升一等</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">百度热搜</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.zhihu.com/question/2111522769393250810'><td class='rank' data-v='13'>13</td><td class='topic' data-v='篮协辟谣「某球员是教练干儿子」、「球员不愿为国出征」，杨毅回怼「对对对，咱纯粹是菜」，你怎么看？'><a href="https://www.zhihu.com/question/2111522769393250810" target="_blank" rel="noopener noreferrer">篮协辟谣「某球员是教练干儿子」、「球员不愿为国出征」，杨毅回怼「对对对，咱纯粹是菜」，你怎么看？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">知乎</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371114&amp;amp;topic_name=%E7%BA%A2%E6%9E%9C%E9%81%AD%E7%BA%A6%E8%B0%88%E6%95%B0%E4%B8%87%E9%83%A8%E7%9F%AD%E5%89%A7%E4%B8%8B%E6%9E%B6'><td class='rank' data-v='14'>14</td><td class='topic' data-v='红果遭约谈数万部短剧下架'><a href="https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371114&amp;amp;topic_name=%E7%BA%A2%E6%9E%9C%E9%81%AD%E7%BA%A6%E8%B0%88%E6%95%B0%E4%B8%87%E9%83%A8%E7%9F%AD%E5%89%A7%E4%B8%8B%E6%9E%B6" target="_blank" rel="noopener noreferrer">红果遭约谈数万部短剧下架</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">贴吧</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://news.ifeng.com/c/8yWoYU74jxD'><td class='rank' data-v='15'>15</td><td class='topic' data-v='金正恩表态中的3个“最”释放了什么信号？'><a href="https://news.ifeng.com/c/8yWoYU74jxD" target="_blank" rel="noopener noreferrer">金正恩表态中的3个“最”释放了什么信号？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">凤凰网</span></td><td class='num' data-v='1'>1</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='国际·外交' data-href='https://original.ifeng.com/c/8yX9Dm1581N'><td class='rank' data-v='16'>16</td><td class='topic' data-v='中方会不会借金正恩访华推动朝美重启对话？专家解读'><a href="https://original.ifeng.com/c/8yX9Dm1581N" target="_blank" rel="noopener noreferrer">中方会不会借金正恩访华推动朝美重启对话？专家解读</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">凤凰网</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://search.bilibili.com/all?keyword=%E4%B8%AD%E9%A4%90%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E7%94%B3%E9%81%97%E6%88%90%E5%8A%9F'><td class='rank' data-v='17'>17</td><td class='topic' data-v='中餐为什么能申遗成功'><a href="https://search.bilibili.com/all?keyword=%E4%B8%AD%E9%A4%90%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E7%94%B3%E9%81%97%E6%88%90%E5%8A%9F" target="_blank" rel="noopener noreferrer">中餐为什么能申遗成功</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">B站热搜</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.thepaper.cn/newsDetail_forward_34609434'><td class='rank' data-v='18'>18</td><td class='topic' data-v='十四届全国人大社会建设委员会副主任委员沈晓明被查'><a href="https://www.thepaper.cn/newsDetail_forward_34609434" target="_blank" rel="noopener noreferrer">十四届全国人大社会建设委员会副主任委员沈晓明被查</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">澎湃新闻</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://www.zhihu.com/question/2111543828570301726'><td class='rank' data-v='19'>19</td><td class='topic' data-v='华为给鸿蒙 6 万员工加工资，并授予鸿蒙团队集体大功连，对此你怎么看？'><a href="https://www.zhihu.com/question/2111543828570301726" target="_blank" rel="noopener noreferrer">华为给鸿蒙 6 万员工加工资，并授予鸿蒙团队集体大功连，对此你怎么看？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">知乎</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.cls.cn/detail/2551047'><td class='rank' data-v='20'>20</td><td class='topic' data-v='富时罗素中国指数系列调整，涉及兆易创新、天孚通信等热门股'><a href="https://www.cls.cn/detail/2551047" target="_blank" rel="noopener noreferrer">富时罗素中国指数系列调整，涉及兆易创新、天孚通信等热门股</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">财联社</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.douyin.com/hot/2776593'><td class='rank' data-v='21'>21</td><td class='topic' data-v='巴萨马竞对决悬念拉满了'><a href="https://www.douyin.com/hot/2776593" target="_blank" rel="noopener noreferrer">巴萨马竞对决悬念拉满了</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">抖音</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371117&amp;amp;topic_name=%E9%AD%94%E7%88%AA%E9%AA%91%E5%A3%AB%E8%A2%AB%E6%8A%95%E8%AF%89%E4%BE%B5%E6%9D%83%E8%BD%AC%E6%8A%95%E7%BA%A2%E7%89%9B'><td class='rank' data-v='22'>22</td><td class='topic' data-v='魔爪骑士被投诉侵权转投红牛'><a href="https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371117&amp;amp;topic_name=%E9%AD%94%E7%88%AA%E9%AA%91%E5%A3%AB%E8%A2%AB%E6%8A%95%E8%AF%89%E4%BE%B5%E6%9D%83%E8%BD%AC%E6%8A%95%E7%BA%A2%E7%89%9B" target="_blank" rel="noopener noreferrer">魔爪骑士被投诉侵权转投红牛</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">贴吧</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://wallstreetcn.com/articles/3787155'><td class='rank' data-v='23'>23</td><td class='topic' data-v='黄仁勋12小时马拉松听证会：承认婚外情但否认泄密，频称“记不清”，被指“蓄意无视”'><a href="https://wallstreetcn.com/articles/3787155" target="_blank" rel="noopener noreferrer">黄仁勋12小时马拉松听证会：承认婚外情但否认泄密，频称“记不清”，被指“蓄意无视”</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">华尔街见闻</span></td><td class='num' data-v='2'>2</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.zhihu.com/question/2111481647728281158'><td class='rank' data-v='24'>24</td><td class='topic' data-v='12 月 2 日国务院批准成立中国特种化工集团，特种化工包括什么？背后有哪些重要意义？'><a href="https://www.zhihu.com/question/2111481647728281158" target="_blank" rel="noopener noreferrer">12 月 2 日国务院批准成立中国特种化工集团，特种化工包括什么？背后有哪些重要意义？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">知乎</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://www.cls.cn/detail/2550901'><td class='rank' data-v='25'>25</td><td class='topic' data-v='【焦点复盘】三大指数全天缩量反弹，全市场超3800股飘红，DeepSeek开源引爆华为算力链'><a href="https://www.cls.cn/detail/2550901" target="_blank" rel="noopener noreferrer">【焦点复盘】三大指数全天缩量反弹，全市场超3800股飘红，DeepSeek开源引爆华为算力链</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">财联社</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E5%85%B5%E9%A6%96%E6%AC%A1%E4%BA%AE%E7%9B%B8'><td class='rank' data-v='26'>26</td><td class='topic' data-v='中国人形机器兵首次亮相'><a href="https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E5%85%B5%E9%A6%96%E6%AC%A1%E4%BA%AE%E7%9B%B8" target="_blank" rel="noopener noreferrer">中国人形机器兵首次亮相</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">B站热搜</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.douyin.com/hot/2776211'><td class='rank' data-v='27'>27</td><td class='topic' data-v='中国首次迈入极高人类发展水平'><a href="https://www.douyin.com/hot/2776211" target="_blank" rel="noopener noreferrer">中国首次迈入极高人类发展水平</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">抖音</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://s.weibo.com/weibo?q=%23%E4%BB%8E%E4%B8%96%E7%95%8C%E8%8C%83%E5%9B%B4%E5%92%8C%E5%8E%86%E5%8F%B2%E7%BA%B5%E6%B7%B1%E7%9C%8B%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%23&amp;t=31&amp;band_rank=3&amp;Refer=top'><td class='rank' data-v='28'>28</td><td class='topic' data-v='从世界范围和历史纵深看中国经济'><a href="https://s.weibo.com/weibo?q=%23%E4%BB%8E%E4%B8%96%E7%95%8C%E8%8C%83%E5%9B%B4%E5%92%8C%E5%8E%86%E5%8F%B2%E7%BA%B5%E6%B7%B1%E7%9C%8B%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%23&amp;t=31&amp;band_rank=3&amp;Refer=top" target="_blank" rel="noopener noreferrer">从世界范围和历史纵深看中国经济</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">微博</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://wallstreetcn.com/articles/3787131'><td class='rank' data-v='29'>29</td><td class='topic' data-v='华尔街见闻早餐FM-Radio | 2026年12月2日'><a href="https://wallstreetcn.com/articles/3787131" target="_blank" rel="noopener noreferrer">华尔街见闻早餐FM-Radio | 2026年12月2日</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">华尔街见闻</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='社会民生' data-href='https://www.toutiao.com/trending/7714598698654780991/'><td class='rank' data-v='30'>30</td><td class='topic' data-v='文明交通 共启新程'><a href="https://www.toutiao.com/trending/7714598698654780991/" target="_blank" rel="noopener noreferrer">文明交通 共启新程</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">今日头条</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371127&amp;amp;topic_name=%E7%BB%9D%E5%8C%BA%E9%9B%B63.4%E5%A4%A7%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0'><td class='rank' data-v='31'>31</td><td class='topic' data-v='绝区零3.4大版本更新'><a href="https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371127&amp;amp;topic_name=%E7%BB%9D%E5%8C%BA%E9%9B%B63.4%E5%A4%A7%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0" target="_blank" rel="noopener noreferrer">绝区零3.4大版本更新</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">贴吧</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.baidu.com/s?wd=%E8%BF%99%E5%9B%9B%E5%BA%A7%E5%9F%8E%E6%89%BF%E8%BD%BD%E8%AF%BB%E6%87%82%E4%B8%AD%E5%9B%BD%E7%9A%84%E6%97%B6%E9%97%B4%E5%9D%90%E6%A0%87'><td class='rank' data-v='32'>32</td><td class='topic' data-v='这四座城承载读懂中国的时间坐标'><a href="https://www.baidu.com/s?wd=%E8%BF%99%E5%9B%9B%E5%BA%A7%E5%9F%8E%E6%89%BF%E8%BD%BD%E8%AF%BB%E6%87%82%E4%B8%AD%E5%9B%BD%E7%9A%84%E6%97%B6%E9%97%B4%E5%9D%90%E6%A0%87" target="_blank" rel="noopener noreferrer">这四座城承载读懂中国的时间坐标</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">百度热搜</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://www.thepaper.cn/newsDetail_forward_34608325'><td class='rank' data-v='33'>33</td><td class='topic' data-v='马斯克谈外星人：他们或许曾路过地球，但觉没必要和人类交流'><a href="https://www.thepaper.cn/newsDetail_forward_34608325" target="_blank" rel="noopener noreferrer">马斯克谈外星人：他们或许曾路过地球，但觉没必要和人类交流</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">澎湃新闻</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://news.ifeng.com/c/8yWZle6nSqp'><td class='rank' data-v='34'>34</td><td class='topic' data-v='黄仁勋接受美国国会质询，开场陈述公布'><a href="https://news.ifeng.com/c/8yWZle6nSqp" target="_blank" rel="noopener noreferrer">黄仁勋接受美国国会质询，开场陈述公布</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">凤凰网</span></td><td class='num' data-v='3'>3</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='体育·娱乐' data-href='https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371128&amp;amp;topic_name=CS%E8%80%81%E5%B0%86%E7%BC%94%E9%80%A0%E7%94%B5%E7%AB%9E%E5%A5%87%E8%BF%B9'><td class='rank' data-v='35'>35</td><td class='topic' data-v='CS老将缔造电竞奇迹'><a href="https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371128&amp;amp;topic_name=CS%E8%80%81%E5%B0%86%E7%BC%94%E9%80%A0%E7%94%B5%E7%AB%9E%E5%A5%87%E8%BF%B9" target="_blank" rel="noopener noreferrer">CS老将缔造电竞奇迹</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">贴吧</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.toutiao.com/trending/7714632257503904283/'><td class='rank' data-v='36'>36</td><td class='topic' data-v='两办：全面实行中小学每天一节体育课'><a href="https://www.toutiao.com/trending/7714632257503904283/" target="_blank" rel="noopener noreferrer">两办：全面实行中小学每天一节体育课</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">今日头条</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.thepaper.cn/newsDetail_forward_34606924'><td class='rank' data-v='37'>37</td><td class='topic' data-v='体育总局：分类推进足篮排管理体制机制改革，积极调动社会力量参与“三大球”发展'><a href="https://www.thepaper.cn/newsDetail_forward_34606924" target="_blank" rel="noopener noreferrer">体育总局：分类推进足篮排管理体制机制改革，积极调动社会力量参与“三大球”发展</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">澎湃新闻</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://s.weibo.com/weibo?q=%23%E5%B7%A9%E4%BF%90%E5%BC%A0%E8%89%BA%E8%B0%8B%E8%A2%AB%E6%8C%87%E5%BF%98%E4%BA%86%E5%88%9D%E5%BF%83%23&amp;t=31&amp;band_rank=4&amp;Refer=top'><td class='rank' data-v='38'>38</td><td class='topic' data-v='巩俐张艺谋被指忘了初心'><a href="https://s.weibo.com/weibo?q=%23%E5%B7%A9%E4%BF%90%E5%BC%A0%E8%89%BA%E8%B0%8B%E8%A2%AB%E6%8C%87%E5%BF%98%E4%BA%86%E5%88%9D%E5%BF%83%23&amp;t=31&amp;band_rank=4&amp;Refer=top" target="_blank" rel="noopener noreferrer">巩俐张艺谋被指忘了初心</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">微博</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.zhihu.com/question/2111419011351237014'><td class='rank' data-v='39'>39</td><td class='topic' data-v='广电总局部署微短剧专项治理，大幅降低「霸总」「重生」「逆袭」「甜宠」等内容占比，释放了什么信号？'><a href="https://www.zhihu.com/question/2111419011351237014" target="_blank" rel="noopener noreferrer">广电总局部署微短剧专项治理，大幅降低「霸总」「重生」「逆袭」「甜宠」等内容占比，释放了什么信号？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">知乎</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.baidu.com/s?wd=%E6%9D%AD%E5%B7%9E%E5%A5%B3%E5%AD%9048%E5%85%83%E7%A7%9F%E5%88%B058%E5%B9%B3%E5%BB%89%E7%A7%9F%E6%88%BF'><td class='rank' data-v='40'>40</td><td class='topic' data-v='杭州女子48元租到58平廉租房'><a href="https://www.baidu.com/s?wd=%E6%9D%AD%E5%B7%9E%E5%A5%B3%E5%AD%9048%E5%85%83%E7%A7%9F%E5%88%B058%E5%B9%B3%E5%BB%89%E7%A7%9F%E6%88%BF" target="_blank" rel="noopener noreferrer">杭州女子48元租到58平廉租房</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">百度热搜</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.douyin.com/hot/2775965'><td class='rank' data-v='41'>41</td><td class='topic' data-v='秋冬高级感出片穿搭'><a href="https://www.douyin.com/hot/2775965" target="_blank" rel="noopener noreferrer">秋冬高级感出片穿搭</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">抖音</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='财经' data-href='https://www.cls.cn/detail/2551165'><td class='rank' data-v='42'>42</td><td class='topic' data-v='美股纳指期货盘前独跌 光通信、存储概念明显回落 | 今夜看点'><a href="https://www.cls.cn/detail/2551165" target="_blank" rel="noopener noreferrer">美股纳指期货盘前独跌 光通信、存储概念明显回落 | 今夜看点</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">财联社</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://wallstreetcn.com/articles/3787069'><td class='rank' data-v='43'>43</td><td class='topic' data-v='英伟达三连涨！标普三连涨，VIX跌破20，10年期美债收益率大涨重返5%，原油大涨'><a href="https://wallstreetcn.com/articles/3787069" target="_blank" rel="noopener noreferrer">英伟达三连涨！标普三连涨，VIX跌破20，10年期美债收益率大涨重返5%，原油大涨</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">华尔街见闻</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://search.bilibili.com/all?keyword=%E9%A5%BC%E5%8F%94%E8%81%94%E5%8A%A8%E4%B8%A4%E5%B2%B8%E9%9D%92%E5%B9%B4%E8%81%8A%E7%94%9F%E6%B4%BB%E4%B8%8E%E9%80%89%E6%8B%A9'><td class='rank' data-v='44'>44</td><td class='topic' data-v='饼叔联动两岸青年聊生活与选择'><a href="https://search.bilibili.com/all?keyword=%E9%A5%BC%E5%8F%94%E8%81%94%E5%8A%A8%E4%B8%A4%E5%B2%B8%E9%9D%92%E5%B9%B4%E8%81%8A%E7%94%9F%E6%B4%BB%E4%B8%8E%E9%80%89%E6%8B%A9" target="_blank" rel="noopener noreferrer">饼叔联动两岸青年聊生活与选择</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">B站热搜</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://tech.ifeng.com/c/8yWcr4AiATW'><td class='rank' data-v='45'>45</td><td class='topic' data-v='黄仁勋5页声明公布'><a href="https://tech.ifeng.com/c/8yWcr4AiATW" target="_blank" rel="noopener noreferrer">黄仁勋5页声明公布</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">凤凰网</span></td><td class='num' data-v='4'>4</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='财经' data-href='https://www.cls.cn/detail/2551218'><td class='rank' data-v='46'>46</td><td class='topic' data-v='11月A股开户显现新特征，机构开户创年内新高，抢先布局了？'><a href="https://www.cls.cn/detail/2551218" target="_blank" rel="noopener noreferrer">11月A股开户显现新特征，机构开户创年内新高，抢先布局了？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">财联社</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.baidu.com/s?wd=50%E4%BA%BF%E2%80%9C%E8%AF%88%E9%AA%97%E2%80%9D%E6%A1%88%E5%AE%A3%E5%88%A4+%E9%87%91%E9%BE%99%E9%B1%BC%EF%BC%9A%E5%9D%9A%E5%86%B3%E4%B8%8D%E8%AE%A4'><td class='rank' data-v='47'>47</td><td class='topic' data-v='50亿“诈骗”案宣判 金龙鱼：坚决不认'><a href="https://www.baidu.com/s?wd=50%E4%BA%BF%E2%80%9C%E8%AF%88%E9%AA%97%E2%80%9D%E6%A1%88%E5%AE%A3%E5%88%A4+%E9%87%91%E9%BE%99%E9%B1%BC%EF%BC%9A%E5%9D%9A%E5%86%B3%E4%B8%8D%E8%AE%A4" target="_blank" rel="noopener noreferrer">50亿“诈骗”案宣判 金龙鱼：坚决不认</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">百度热搜</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='国际·外交' data-href='https://s.weibo.com/weibo?q=%E4%BB%BB%E6%AD%A3%E9%9D%9E%20%E7%89%B9%E6%9C%97%E6%99%AE&amp;t=31&amp;band_rank=5&amp;Refer=top'><td class='rank' data-v='48'>48</td><td class='topic' data-v='任正非 特朗普'><a href="https://s.weibo.com/weibo?q=%E4%BB%BB%E6%AD%A3%E9%9D%9E%20%E7%89%B9%E6%9C%97%E6%99%AE&amp;t=31&amp;band_rank=5&amp;Refer=top" target="_blank" rel="noopener noreferrer">任正非 特朗普</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">微博</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.zhihu.com/question/2111523501467071826'><td class='rank' data-v='49'>49</td><td class='topic' data-v='北京、河北、安徽等多地要求槟榔禁在校园周边售卖，透露出哪些信号？后续禁售范围可能会进一步扩大吗？'><a href="https://www.zhihu.com/question/2111523501467071826" target="_blank" rel="noopener noreferrer">北京、河北、安徽等多地要求槟榔禁在校园周边售卖，透露出哪些信号？后续禁售范围可能会进一步扩大吗？</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">知乎</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371136&amp;amp;topic_name=%E5%90%A7%E5%8F%8B%E6%8A%B5%E5%88%B6%E8%8C%84%E5%AD%90%E7%9B%B4%E6%92%AD%E8%B0%81%E6%9D%A5%E5%90%88%E9%80%82'><td class='rank' data-v='50'>50</td><td class='topic' data-v='吧友抵制茄子直播谁来合适'><a href="https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28371136&amp;amp;topic_name=%E5%90%A7%E5%8F%8B%E6%8A%B5%E5%88%B6%E8%8C%84%E5%AD%90%E7%9B%B4%E6%92%AD%E8%B0%81%E6%9D%A5%E5%90%88%E9%80%82" target="_blank" rel="noopener noreferrer">吧友抵制茄子直播谁来合适</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">贴吧</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.douyin.com/hot/2776983'><td class='rank' data-v='51'>51</td><td class='topic' data-v='王楚钦2:1费利克斯勒布伦'><a href="https://www.douyin.com/hot/2776983" target="_blank" rel="noopener noreferrer">王楚钦2:1费利克斯勒布伦</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">抖音</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://news.ifeng.com/c/8yWh4i7mJ6Q'><td class='rank' data-v='52'>52</td><td class='topic' data-v='美议员：黄仁勋承认万斯直接致电董事会，另有白宫人员向其索捐'><a href="https://news.ifeng.com/c/8yWh4i7mJ6Q" target="_blank" rel="noopener noreferrer">美议员：黄仁勋承认万斯直接致电董事会，另有白宫人员向其索捐</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">凤凰网</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.toutiao.com/trending/7714642193163488806/'><td class='rank' data-v='53'>53</td><td class='topic' data-v='韩国和日本在人口增长上开始分化'><a href="https://www.toutiao.com/trending/7714642193163488806/" target="_blank" rel="noopener noreferrer">韩国和日本在人口增长上开始分化</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">今日头条</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://wallstreetcn.com/articles/3787163'><td class='rank' data-v='54'>54</td><td class='topic' data-v='黄仁勋听证风波扰动AI交易，英伟达跌超2%，美股科技普跌，黄金站上3660美元'><a href="https://wallstreetcn.com/articles/3787163" target="_blank" rel="noopener noreferrer">黄仁勋听证风波扰动AI交易，英伟达跌超2%，美股科技普跌，黄金站上3660美元</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">华尔街见闻</span></td><td class='num' data-v='5'>5</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='科技·AI' data-href='https://wallstreetcn.com/articles/3787164'><td class='rank' data-v='55'>55</td><td class='topic' data-v='DeepSeek披露，昇腾950DT推理性能约为B200四成'><a href="https://wallstreetcn.com/articles/3787164" target="_blank" rel="noopener noreferrer">DeepSeek披露，昇腾950DT推理性能约为B200四成</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">华尔街见闻</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.cls.cn/detail/2551130'><td class='rank' data-v='56'>56</td><td class='topic' data-v='“稳市资金”又有新买法，追涨多只成长ETF，尾盘明显放量'><a href="https://www.cls.cn/detail/2551130" target="_blank" rel="noopener noreferrer">“稳市资金”又有新买法，追涨多只成长ETF，尾盘明显放量</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">财联社</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://news.ifeng.com/c/8yX7zg1gaci'><td class='rank' data-v='57'>57</td><td class='topic' data-v='一顿饭128000000元，成为历史'><a href="https://news.ifeng.com/c/8yX7zg1gaci" target="_blank" rel="noopener noreferrer">一顿饭128000000元，成为历史</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">凤凰网</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.toutiao.com/trending/7714531546526450202/'><td class='rank' data-v='58'>58</td><td class='topic' data-v='小伙血压200没感觉 医生开3克盐处方'><a href="https://www.toutiao.com/trending/7714531546526450202/" target="_blank" rel="noopener noreferrer">小伙血压200没感觉 医生开3克盐处方</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">今日头条</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://search.bilibili.com/all?keyword=%E6%88%91%E4%BB%AC%E4%BB%8A%E5%A4%A9%E5%90%83%E7%9A%84%E5%8D%88%E9%A5%AD%E9%83%BD%E6%98%AF%E9%9D%9E%E9%81%97'><td class='rank' data-v='59'>59</td><td class='topic' data-v='我们今天吃的午饭都是非遗'><a href="https://search.bilibili.com/all?keyword=%E6%88%91%E4%BB%AC%E4%BB%8A%E5%A4%A9%E5%90%83%E7%9A%84%E5%8D%88%E9%A5%AD%E9%83%BD%E6%98%AF%E9%9D%9E%E9%81%97" target="_blank" rel="noopener noreferrer">我们今天吃的午饭都是非遗</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">B站热搜</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr><tr data-cat='其他' data-href='https://www.baidu.com/s?wd=%E6%9D%A8%E6%AF%85%E7%A1%AC%E5%88%9A%E7%AF%AE%E5%8D%8F'><td class='rank' data-v='60'>60</td><td class='topic' data-v='杨毅硬刚篮协'><a href="https://www.baidu.com/s?wd=%E6%9D%A8%E6%AF%85%E7%A1%AC%E5%88%9A%E7%AF%AE%E5%8D%8F" target="_blank" rel="noopener noreferrer">杨毅硬刚篮协</a></td><td class='num' data-v='1'>1</td><td data-v='1'><span class="tag">百度热搜</span></td><td class='num' data-v='6'>6</td><td class='num hide' data-v='2026-12-03 05:37'>2026-12-03 05:37</td></tr></tbody></table></section><div class="foot"><span>社会热点日报 · 由 GitHub Actions 每日生成 · 数据源 newsnow 公共热榜接口</span><span>仅汇总公开标题与链接，不含任何账号或密钥 · 2026</span></div></div><aside class="wb-sidebar"><section class="wb-arch" data-wb-arch="daily"><div class="wb-arch-head"><h2>往期日报</h2><a class="wb-arch-all" href="archive.html">全部归档 →</a></div><div class="wb-arch-list" data-wb-arch-list><a href="day-20261203.html" class="is-current">日报 · 2026-12-03 周四</a><a href="day-20261202.html">日报 · 2026-12-02 周三</a><a href="day-20261201.html">日报 · 2026-12-01 周二</a><a href="day-20261130.html">日报 · 2026-11-30 周一</a><a href="day-20261129.html">日报 · 2026-11-29 周日</a><a href="day-20261128.html">日报 · 2026-11-28 周六</a><a href="day-20261127.html">日报 · 2026-11-27 周五</a><a href="day-20261126.html">日报 · 2026-11-26 周四</a><a href="day-20261125.html">日报 · 2026-11-25 周三</a><a href="day-20261124.html">日报 · 2026-11-24 周二</a><a href="day-20261123.html">日报 · 2026-11-23 周一</a><a href="day-20261122.html">日报 · 2026-11-22 周日</a></div></section></aside><script data-wb-arch>
+(function(){
+  var box=document.querySelector('.wb-arch[data-wb-arch="daily"]');
+  if(!box||!window.fetch)return;
+  var list=box.querySelector('[data-wb-arch-list]'),cur="2026-12-03";
+  fetch('archive.json',{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);return r.json();
+  }).then(function(d){
+    var items=d['daily']||[];if(!items.length)return;
+    list.textContent='';
+    items.slice(0,12).forEach(function(it){
+      var a=document.createElement('a');a.href=it.url;
+      a.textContent=(it.type?it.type+' · ':'')+it.label;
+      if(cur&&it.date===cur)a.className='is-current';
+      list.appendChild(a);
+    });
+    if(items.length>12){
+      var m=document.createElement('a');m.href='archive.html';
+      m.textContent='更多 '+(items.length-12)+' 期 →';list.appendChild(m);
+    }
+  }).catch(function(){});
+})();
+</script><script>
+(function(){
+  var head=document.getElementById('rank-head');
+  if(head){document.documentElement.style.setProperty('--head-h',head.offsetHeight+'px');}
+  var nav=document.querySelector('.wb-nav');
+  if(nav){document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px');}
+  document.querySelectorAll('table.sortable').forEach(function(table){
+    var tbody=table.tBodies[0];
+    var ths=Array.prototype.slice.call(table.querySelectorAll('thead th.sortable'));
+    ths.forEach(function(th){
+      th.setAttribute('tabindex','0');
+      th.setAttribute('role','button');
+      function sortIt(){
+        var col=parseInt(th.getAttribute('data-col'),10);
+        var type=th.getAttribute('data-type');
+        var dir=th.getAttribute('data-dir');
+        dir=dir?(dir==='asc'?'desc':'asc'):(th.getAttribute('data-first')||'asc');
+        ths.forEach(function(o){o.removeAttribute('data-dir');o.removeAttribute('aria-sort');});
+        th.setAttribute('data-dir',dir);
+        th.setAttribute('aria-sort',dir==='asc'?'ascending':'descending');
+        var rows=Array.prototype.slice.call(tbody.rows);
+        rows.sort(function(a,b){
+          var av=String(a.cells[col].getAttribute('data-v')||a.cells[col].textContent).trim();
+          var bv=String(b.cells[col].getAttribute('data-v')||b.cells[col].textContent).trim();
+          var r=0;
+          if(type==='num'){r=(parseFloat(av)||0)-(parseFloat(bv)||0);}
+          else{r=av.localeCompare(bv,'zh-CN');}
+          if(r===0){
+            var ai=parseInt(a.cells[0].getAttribute('data-v'),10)||0;
+            var bi=parseInt(b.cells[0].getAttribute('data-v'),10)||0;
+            return ai-bi;
+          }
+          return dir==='asc'?r:-r;
+        });
+        rows.forEach(function(row){tbody.appendChild(row);});
+      }
+      th.addEventListener('click',sortIt);
+      th.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();sortIt();}
+      });
+    });
+  });
+
+  // 整行点击跳转：点击榜单任意一行（含序号格）打开话题链接
+  document.querySelectorAll('tr[data-href]').forEach(function(row){
+    var href=row.getAttribute('data-href');
+    if(!href){return;}
+    row.style.cursor='pointer';
+    row.setAttribute('tabindex','0');
+    row.setAttribute('role','link');
+    row.addEventListener('click',function(e){
+      // 若点击落在行内真实链接上，交给链接自身处理，避免重复打开
+      if(e.target && e.target.closest && e.target.closest('a')){return;}
+      window.open(href,'_blank','noopener');
+    });
+    row.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){window.open(href,'_blank','noopener');}
+    });
+  });
+
+  // 主题筛选：焦点卡片与热度榜单联动
+  var sel=document.getElementById('cat-filter');
+  if(sel){
+    function applyFilter(){
+      var v=sel.value;
+      document.querySelectorAll('.focus article').forEach(function(card){
+        var show=(v==='all')||(card.getAttribute('data-cat')===v);
+        card.style.display=show?'':'none';
+      });
+      document.querySelectorAll('#ranking tbody tr').forEach(function(row){
+        var show=(v==='all')||(row.getAttribute('data-cat')===v);
+        row.style.display=show?'':'none';
+      });
+    }
+    sel.addEventListener('change',applyFilter);
+  }
+})();
+</script></body></html>
