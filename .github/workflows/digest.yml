@@ -41,8 +41,9 @@ jobs:
           git config user.name "hotspot-bot"
           git config user.email "hotspot-bot@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
-          # 本期快照 digest-YYYYMMDD.*、归档索引与静态归档页一并提交
-          git add docs/
+          # 本期快照 digest-YYYYMMDD.*、归档索引与静态归档页一并提交；
+          # data/digest_seen.json 是往期已发布条目索引，必须随仓库持久化
+          git add docs/ data/
           if git diff --cached --quiet; then
             echo "No digest changes"
             exit 0

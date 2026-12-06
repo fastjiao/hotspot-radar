@@ -85,6 +85,14 @@ a{color:#2b4d73;text-decoration:none}a:hover{text-decoration:underline}
 .empty{color:var(--muted);font-size:13px;padding:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;
 border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:normal}
+details.old{margin:4px 0 6px;font-size:13px;color:var(--muted)}
+details.old summary{cursor:pointer;list-style:none;padding:3px 0;color:var(--muted)}
+details.old summary::-webkit-details-marker{display:none}
+details.old summary::before{content:"▸ ";font-size:11px}
+details.old[open] summary::before{content:"▾ "}
+details.old ul{margin:2px 0 0;padding:0 0 0 16px}
+details.old li{padding:4px 0;border-bottom:1px dotted var(--line);font-size:13px;color:var(--muted)}
+details.old a{color:#6b7f95}
 footer{margin-top:46px;border-top:1px solid var(--ink);padding-top:12px;color:var(--muted);font-size:12px}
 """
 
@@ -290,6 +298,167 @@ def collect_radar(days=7):
     return rows[:20]
 
 
+# ---------------------------------------------------------------- 往期去重
+# 已发布条目索引：data/digest_seen.json，随 docs/ 一起提交。
+# 每期生成时把往期已出现过的条目剔出正文，收进可展开的折叠区，
+# 只保留首次发布那一期，避免同一批旧通知每周重复出现。
+
+SEEN_PATH = DATA / "digest_seen.json"
+SEEN_VERSION = 1
+
+_PUNCT = re.compile(
+    r"[\s\u3000，。、；：！？“”‘’（）《》〈〉【】「」『』·—…\-_,.;:!?()\[\]<>\"'/\\|+=*&%$#@~`^]+")
+
+
+def norm_url(url):
+    """URL 指纹：去协议、锚点、查询串、末尾斜杠，统一小写与 www。"""
+    u = (url or "").strip()
+    if not u:
+        return ""
+    u = re.split(r"[#?]", u)[0]
+    u = re.sub(r"^https?://", "", u, flags=re.I).rstrip("/").lower()
+    return re.sub(r"^www\.", "", u)
+
+
+def norm_title(title):
+    """标题指纹：去空白与标点，便于跨站转载的同一标题也能对上。"""
+    return _PUNCT.sub("", title or "").lower()
+
+
+def item_keys(it):
+    """条目指纹列表。URL 有路径时以 URL 为准；只指向站点首页的链接不稳定，
+    改用归一化标题；标题过短（如「招生简章」）不参与标题比对，避免误杀。"""
+    keys = []
+    u = norm_url(it.get("url"))
+    if u and "/" in u:
+        keys.append("u:" + u)
+    t = norm_title(it.get("title"))
+    if len(t) >= 8 and not t.isdigit():
+        keys.append("t:" + t)
+    return keys
+
+
+def load_seen():
+    try:
+        doc = json.loads(SEEN_PATH.read_text(encoding="utf-8"))
+        return doc.get("items") or {}
+    except Exception:
+        return {}
+
+
+def save_seen(seen, today):
+    DATA.mkdir(parents=True, exist_ok=True)
+    doc = {"updated": today, "version": SEEN_VERSION,
+           "items": dict(sorted(seen.items()))}
+    SEEN_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
+                         encoding="utf-8")
+
+
+def _remember(seen, title, url, date):
+    n = 0
+    for k in item_keys({"title": title, "url": url}):
+        if k not in seen:
+            seen[k] = {"t": (title or "").strip()[:140], "d": date, "u": url or ""}
+            n += 1
+    return n
+
+
+def backfill_seen(seen, before):
+    """首次启用去重时，从 docs/digest-YYYYMMDD.md 往期快照补录已发布条目，
+    这样不必手工准备历史数据。before 为本期日期，当天及以后的快照跳过。"""
+    added = 0
+    for path in sorted(DOCS.glob("digest-*.md")):
+        m = re.search(r"(\d{8})", path.stem)
+        if not m:
+            continue
+        s = m.group(1)
+        d = "%s-%s-%s" % (s[:4], s[4:6], s[6:])
+        if d >= before:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for title, url in re.findall(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", text):
+            added += _remember(seen, title, url, d)
+        # 「四、社会热点」是纯文本行，没有链接，单独补录标题
+        tail = text.split("## 四、", 1)
+        if len(tail) == 2:
+            for title in re.findall(r"^- (.+?) ｜ 上榜 \d+ 次", tail[1], re.M):
+                added += _remember(seen, title, "", d)
+    return added
+
+
+def drop_known(items, seen, used):
+    """把往期已发布、或本期已收录过的条目分出来。
+
+    返回 (kept, dropped)；dropped 的副本带 _first（首次发布期号日期）。
+    used 是本期已收录指纹集合，用来顺手做当期内部去重。
+    """
+    kept, dropped = [], []
+    for it in items:
+        ks = item_keys(it)
+        hit = next((k for k in ks if k in seen), None)
+        if hit is None:
+            hit = next((k for k in ks if k in used), None)
+        if hit:
+            it = dict(it)
+            it["_first"] = (seen.get(hit) or {}).get("d", "")
+            dropped.append(it)
+        else:
+            kept.append(it)
+            used.update(ks)
+    return kept, dropped
+
+
+def apply_dedup(ctx, seen):
+    """按板块过滤往期条目，新条目登记进 seen；统计写进 ctx['dedup']。"""
+    used = set()
+    stat = {"dropped": 0, "new": 0}
+    today = ctx["date"]
+
+    # 一、中职 · 职教高考（时间节点提醒由过滤后的条目派生，天然同步）
+    for s in ctx["sites"]:
+        s["items"], s["old"] = drop_known(s["items"], seen, used)
+        stat["dropped"] += len(s["old"])
+        for it in s["items"]:
+            stat["new"] += _remember(seen, it["title"], it["url"], today)
+
+    # 二、新闻联播：按「日期页」整节去重（时间窗与上期重叠时不再重复列出）
+    for d in ctx["xwlb"]:
+        k = "u:" + norm_url(d["url"])
+        if k in seen:
+            d["old"] = True
+            stat["dropped"] += len(d["items"])
+        elif d["items"]:
+            seen[k] = {"t": d["date"], "d": today, "u": d["url"]}
+            stat["new"] += 1
+
+    # 三、GitHub：同一仓库再次上榜不再出现
+    ctx["github"], ctx["github_old"] = drop_known(ctx["github"], seen, used)
+    stat["dropped"] += len(ctx["github_old"])
+    for g in ctx["github"]:
+        stat["new"] += _remember(seen, g["title"], g["url"], today)
+
+    # 四、社会热点：按标题去重（雷达数据本身无稳定链接）
+    ctx["radar"], ctx["radar_old"] = drop_known(ctx["radar"], seen, used)
+    stat["dropped"] += len(ctx["radar_old"])
+    for r in ctx["radar"]:
+        stat["new"] += _remember(seen, r["title"], r.get("url", ""), today)
+
+    ctx["dedup"] = stat
+    return seen
+
+
+def fold(rows, label):
+    """折叠区：rows 为 (标题, 链接, 首次发布日期) 三元组。"""
+    p = ['<details class="old"><summary>%s</summary><ul>' % esc(label)]
+    for t, u, d in rows:
+        title = ('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                 % (esc(u), esc(t))) if u else esc(t)
+        p.append('<li>%s<span class="date">首次 %s</span></li>'
+                 % (title, esc(d or "未记录")))
+    p.append('</ul></details>')
+    return "".join(p)
+
+
 def render_html(ctx):
     p = []
     p.append('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">')
@@ -301,10 +470,13 @@ def render_html(ctx):
              % (esc(ctx["issue"]), esc(ctx["start"]), esc(ctx["date"])))
 
     ok = sum(1 for s in ctx["sites"] if not s["error"])
+    dd = ctx.get("dedup") or {"dropped": 0, "new": 0}
     p.append('<div class="status"><strong>本期采集状态</strong>：政务/招生站点 %d/%d 可用；'
-             '新闻联播 %d/%d 天取到。失败源只标注、不影响其余内容。</div>'
+             '新闻联播 %d/%d 天取到。%s失败源只标注、不影响其余内容。</div>'
              % (ok, len(ctx["sites"]),
-                sum(1 for d in ctx["xwlb"] if d["items"]), len(ctx["xwlb"])))
+                sum(1 for d in ctx["xwlb"] if d["items"]), len(ctx["xwlb"]),
+                ("往期已发布 %d 条已折叠，本期新增 %d 条。" % (dd["dropped"], dd["new"]))
+                if dd["dropped"] else ""))
 
     p.append('<h2>本周时间节点提醒</h2>')
     if ctx["nodes"]:
@@ -323,8 +495,11 @@ def render_html(ctx):
                  % (esc(s["url"]), esc(s["name"])))
         if s["error"]:
             p.append('<div class="empty">未取到：%s</div>' % esc(s["error"]))
-        elif not s["items"]:
+        elif not s["items"] and not s["old"]:
             p.append('<div class="empty">本周无中职相关新信息。</div>')
+        elif not s["items"]:
+            p.append('<div class="empty">本期无新增（往期已发布 %d 条，已折叠在下方）。</div>'
+                     % len(s["old"]))
         else:
             p.append('<ul>')
             for it in s["items"]:
@@ -333,15 +508,27 @@ def render_html(ctx):
                          % (esc(it["url"]), esc(it["title"]),
                             esc(it["date"] or "日期未标注"), esc(it["tag"])))
             p.append('</ul>')
+        if s["old"]:
+            p.append(fold([(it["title"], it["url"], it.get("_first", ""))
+                           for it in s["old"]],
+                          "往期已发布 %d 条（已折叠）" % len(s["old"])))
 
     p.append('<h2>二、新闻联播（本周逐日）</h2>')
+    old_days = [d for d in ctx["xwlb"] if d.get("old")]
     for d in ctx["xwlb"]:
+        if d.get("old"):
+            continue
         p.append('<h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>'
                  % (esc(d["url"]), esc(d["date"])))
         if d["items"]:
             p.append('<ul>' + ''.join('<li>%s</li>' % esc(t) for t in d["items"]) + '</ul>')
         else:
             p.append('<div class="empty">%s</div>' % esc(d["error"] or "无条目"))
+    if old_days:
+        p.append('<details class="old"><summary>往期已发布 %d 天（已折叠）</summary><ul>%s</ul></details>'
+                 % (len(old_days), ''.join(
+                     '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+                     % (esc(d["url"]), esc(d["date"])) for d in old_days)))
 
     p.append('<h2>三、GitHub 本周新建高星项目</h2>')
     if ctx["github"]:
@@ -351,8 +538,14 @@ def render_html(ctx):
                      '<td>%s</td><td>%s</td></tr>'
                      % (esc(g["url"]), esc(g["title"]), g["stars"], esc(g["desc"])))
         p.append('</table>')
+    elif ctx.get("github_old"):
+        p.append('<div class="empty">本期无新上榜项目。</div>')
     else:
         p.append('<div class="empty">GitHub API 本次未取到（网络或限流），不影响其余内容。</div>')
+    if ctx.get("github_old"):
+        p.append(fold([(g["title"], g["url"], g.get("_first", ""))
+                       for g in ctx["github_old"]],
+                      "往期已上榜 %d 个（已折叠）" % len(ctx["github_old"])))
 
     p.append('<h2>四、社会热点（来自热点雷达）</h2>')
     if ctx["radar"]:
@@ -363,8 +556,14 @@ def render_html(ctx):
             p.append('<tr><td>%s</td><td>%d</td><td>%d</td></tr>'
                      % (title, r["count"], r["platforms"]))
         p.append('</table>')
+    elif ctx.get("radar_old"):
+        p.append('<div class="empty">本期无新上榜话题。</div>')
     else:
         p.append('<div class="empty">暂无近 7 天采集数据（需先运行 Hotspot collect workflow）。</div>')
+    if ctx.get("radar_old"):
+        p.append(fold([(r["title"], r.get("url", ""), r.get("_first", ""))
+                       for r in ctx["radar_old"]],
+                      "往期已上榜 %d 条（已折叠）" % len(ctx["radar_old"])))
 
     p.append('<footer>适用对象标签按「职教高考年份 = 中职毕业年份」自动推断，'
              '凡推断结果均标注「预计」，请以官方原文为准。数据源见各节链接。'
@@ -392,24 +591,50 @@ def render_md(ctx):
         p += ["### [%s](%s)" % (s["name"], s["url"]), ""]
         if s["error"]:
             p.append("未取到：%s" % s["error"])
-        elif not s["items"]:
+        elif not s["items"] and not s["old"]:
             p.append("本周无中职相关新信息。")
+        elif not s["items"]:
+            p.append("本期无新增（往期已发布 %d 条，已折叠在下方）。" % len(s["old"]))
         else:
             for it in s["items"]:
                 p.append("- [%s](%s) ｜ %s ｜ %s"
                          % (it["title"], it["url"], it["date"] or "日期未标注", it["tag"]))
+        if s["old"]:
+            p += ["", "<details><summary>往期已发布 %d 条（已折叠）</summary>" % len(s["old"]), ""]
+            p += ["- [%s](%s) ｜ 首次 %s" % (it["title"], it["url"], it.get("_first") or "未记录")
+                  for it in s["old"]]
+            p += ["", "</details>"]
         p.append("")
     p += ["## 二、新闻联播（本周逐日）", ""]
+    old_days = [d for d in ctx["xwlb"] if d.get("old")]
     for d in ctx["xwlb"]:
+        if d.get("old"):
+            continue
         p += ["### [%s](%s)" % (d["date"], d["url"]), ""]
         p += ["- %s" % t for t in d["items"]] or ["未取到：%s" % (d["error"] or "无条目")]
         p.append("")
+    if old_days:
+        p += ["<details><summary>往期已发布 %d 天（已折叠）</summary>" % len(old_days), ""]
+        p += ["- [%s](%s)" % (d["date"], d["url"]) for d in old_days]
+        p += ["", "</details>", ""]
     p += ["## 三、GitHub 本周新建高星项目", ""]
     p += ["- [%s](%s) ｜ %s ★ ｜ %s" % (g["title"], g["url"], g["stars"], g["desc"])
-          for g in ctx["github"]] or ["GitHub API 本次未取到。"]
+          for g in ctx["github"]] or (
+        ["本期无新上榜项目。"] if ctx.get("github_old") else ["GitHub API 本次未取到。"])
+    if ctx.get("github_old"):
+        p += ["", "<details><summary>往期已上榜 %d 个（已折叠）</summary>" % len(ctx["github_old"]), ""]
+        p += ["- [%s](%s) ｜ 首次 %s" % (g["title"], g["url"], g.get("_first") or "未记录")
+              for g in ctx["github_old"]]
+        p += ["", "</details>"]
     p += ["", "## 四、社会热点", ""]
     p += ["- %s ｜ 上榜 %d 次 ｜ %d 平台" % (r["title"], r["count"], r["platforms"])
-          for r in ctx["radar"]] or ["暂无近 7 天采集数据。"]
+          for r in ctx["radar"]] or (
+        ["本期无新上榜话题。"] if ctx.get("radar_old") else ["暂无近 7 天采集数据。"])
+    if ctx.get("radar_old"):
+        p += ["", "<details><summary>往期已上榜 %d 条（已折叠）</summary>" % len(ctx["radar_old"]), ""]
+        p += ["- %s ｜ 首次 %s" % (r["title"], r.get("_first") or "未记录")
+              for r in ctx["radar_old"]]
+        p += ["", "</details>"]
     p += ["", "---", "", "往期归档：archive.html", "",
           "适用对象为按年份自动推断，标注「预计」者请以官方原文为准。", ""]
     return "\n".join(p)
@@ -450,12 +675,21 @@ def main():
     ctx["radar"] = collect_radar()
     print("      %d 条" % len(ctx["radar"]))
 
+    print("[5/5] 按往期去重 ...")
+    seen = load_seen()
+    if not seen:
+        n = backfill_seen(seen, ctx["date"])
+        print("      首次启用：从往期快照补录 %d 条已发布记录" % n)
+    apply_dedup(ctx, seen)
+    print("      往期已发布 %d 条已折叠，本期新增 %d 条"
+          % (ctx["dedup"]["dropped"], ctx["dedup"]["new"]))
+
     nodes = []
-    seen = set()
+    seen_titles = set()
     for s in ctx["sites"]:
         for it in s["items"]:
-            if any(k in it["title"] for k in NODE_KEYS) and it["title"] not in seen:
-                seen.add(it["title"])
+            if any(k in it["title"] for k in NODE_KEYS) and it["title"] not in seen_titles:
+                seen_titles.add(it["title"])
                 nodes.append(it)
     ctx["nodes"] = nodes[:12]
 
@@ -474,8 +708,9 @@ def main():
     (DOCS / "digest.md").write_text(md, encoding="utf-8")
     (DOCS / snap_html).write_text(html, encoding="utf-8")
     (DOCS / snap_md).write_text(md, encoding="utf-8")
-    print("已生成 docs/digest.html + %s (%.1f KB)"
-          % (snap_html, len(html.encode("utf-8")) / 1024.0))
+    save_seen(seen, ctx["date"])
+    print("已生成 docs/digest.html + %s (%.1f KB)，已发布索引 %d 条"
+          % (snap_html, len(html.encode("utf-8")) / 1024.0, len(seen)))
     return 0
 
 
