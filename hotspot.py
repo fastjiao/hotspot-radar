@@ -120,118 +120,190 @@ CREATE TABLE IF NOT EXISTS runs (
 
 STYLE = """
 <style>
-:root{--paper:#faf8f3;--ink:#1b1a17;--muted:#6f6a60;--line:#ded7c9;
- --rule:#c7bda9;--accent:#b23a24;--hover:#f3eee3}
+:root{
+ --paper:#faf8f3;--card:#fffefb;--ink:#1b1a17;--ink-2:#3a3630;--muted:#6f6a60;
+ --line:#e6dfd2;--rule:#c9bfab;--accent:#b23a24;--accent-2:#8d2c1a;
+ --tint:#f2ece0;--hover:#f4efe4;--ok:#2c6b4c;
+ --r-sm:6px;--r-md:10px;--r-lg:14px;
+ --sh-sm:0 1px 2px rgba(27,26,23,.05);
+ --sh-md:0 4px 14px -6px rgba(27,26,23,.18);
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+ --nav-h:52px;--bar-h:0px;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:0 20px 64px;background:var(--paper);color:var(--ink);
- font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
- -webkit-font-smoothing:antialiased;
- display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:36px;
- align-items:start}
+body{margin:0;padding:0 22px 64px;background:var(--paper);color:var(--ink);
+ font:14px/1.75 var(--sans);-webkit-font-smoothing:antialiased;
+ display:grid;grid-template-columns:minmax(210px,260px) minmax(0,1fr);gap:34px;align-items:start}
 body > .wb-nav{grid-column:1 / -1;width:auto;margin-left:0}
-body > .wrap{grid-column:2}
+body > .wrap{grid-column:2;min-width:0}
 body > .wb-sidebar{grid-column:1;grid-row:2;position:sticky;top:76px}
-.wrap{max-width:none;margin:0 auto;width:100%}
-.serif{font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif}
-.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
- flex-wrap:wrap;margin-top:36px;padding:20px 0 16px;
- border-top:4px double var(--ink);border-bottom:1px solid var(--rule)}
-.kicker{margin:0 0 10px;font-size:10px;letter-spacing:.34em;color:var(--accent)}
-.masthead h1{margin:0;font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
- font-size:44px;font-weight:600;letter-spacing:.14em;line-height:1.12}
-.issue{text-align:right;font-size:11px;color:var(--muted);line-height:1.9;white-space:nowrap}
-.issue b{display:block;font-family:Georgia,serif;font-size:21px;font-weight:400;
- letter-spacing:.06em;color:var(--ink)}
-.dateline{display:flex;gap:26px;flex-wrap:wrap;padding:11px 0;font-size:11px;
- letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line)}
-.dateline b{color:var(--ink);font-weight:500}
-.stats{display:flex;flex-wrap:wrap;padding:20px 0 22px;margin-bottom:8px;
- border-bottom:1px solid var(--rule)}
-.stat{flex:1;min-width:132px;padding:0 22px;border-left:1px solid var(--line)}
-.stat:first-child{border-left:none;padding-left:0}
-.stat b{display:block;font-family:Georgia,serif;font-size:34px;font-weight:400;line-height:1.1}
-.stat span{display:block;margin-top:4px;font-size:10px;letter-spacing:.18em;color:var(--muted)}
-h2{margin:46px 0 0;padding-bottom:10px;border-bottom:2px solid var(--ink);
- font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
- font-size:21px;font-weight:600;letter-spacing:.08em}
-h2 .en{float:right;font:400 10px/2.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- letter-spacing:.22em;color:var(--muted)}
-.lede{margin:10px 0 20px;font-size:12px;color:var(--muted)}
-.focus-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.focus-head h2{flex:1}
-.filter{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);
- white-space:nowrap}
-.filter select{font:inherit;font-size:12px;color:var(--ink);background:var(--paper);
- border:1px solid var(--rule);border-radius:6px;padding:5px 10px;cursor:pointer}
-.filter select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-tr[data-href]{cursor:pointer}
-tr[data-href]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.focus{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1px solid var(--rule)}
-.focus article{padding:24px 22px 26px;border-left:1px solid var(--line)}
-.focus article:first-child{border-left:none;padding-left:0}
-.focus .no{font-family:Georgia,serif;font-size:11px;letter-spacing:.16em;color:var(--accent)}
-.focus h3{margin:12px 0 14px;font-family:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
- font-size:17px;font-weight:600;line-height:1.45}
-.focus article:first-child h3{font-size:27px;line-height:1.35}
-.focus h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
-.focus h3 a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.focus .meta{font-size:11px;letter-spacing:.05em;color:var(--muted)}
-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
-th{padding:10px;text-align:left;white-space:nowrap;font-weight:400;font-size:10px;
- letter-spacing:.18em;color:var(--muted);border-bottom:1px solid var(--ink)}
-td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:hover td{background:var(--hover)}
-.rank-section{position:relative}
-.rank-section h2{position:sticky;top:var(--nav-h,52px);z-index:6;background:var(--paper)}
-.rank-section thead th{position:sticky;top:calc(var(--nav-h,52px) + var(--head-h,42px));z-index:5;background:var(--paper)}
-th.sortable{cursor:pointer;user-select:none}
-th.sortable:hover{color:var(--accent)}
-th.sortable:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-th.sortable::after{content:"";display:inline-block;width:9px;margin-left:3px;font-size:9px}
-th.sortable[data-dir="asc"]::after{content:"▲";color:var(--accent)}
-th.sortable[data-dir="desc"]::after{content:"▼";color:var(--accent)}
-td.rank{width:46px;font-family:Georgia,serif;font-size:18px;color:var(--accent)}
-td.topic{line-height:1.5}
-td.topic a{color:var(--ink);text-decoration:none}
-td.topic a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-td.num{text-align:right;white-space:nowrap;color:var(--muted);font-family:Georgia,serif}
-.tag{display:inline-block;margin:1px 4px 1px 0;padding:1px 6px;font-size:10px;
- letter-spacing:.04em;color:var(--muted);border:1px solid var(--line)}
-.bars{padding:8px 0 4px}
-.bar{display:flex;align-items:center;gap:14px;padding:6px 0;font-size:12px}
-.bar .nm{width:96px;flex:none}
-.bar .track{display:block;flex:1;height:4px;background:#eae2d4}
-.bar .fill{display:block;height:4px;background:var(--accent)}
-.bar .v{width:92px;flex:none;text-align:right;color:var(--muted);font-family:Georgia,serif}
-.empty{padding:26px 0;color:var(--muted);font-size:13px}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:54px;
- padding-top:14px;border-top:3px double var(--ink);font-size:11px;
- letter-spacing:.04em;color:var(--muted)}
-@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-.masthead,.stats,.focus{animation:rise .55s ease both}
-.stats{animation-delay:.09s}.focus{animation-delay:.17s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+a,a:visited{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+.pcard li a,.row .t a,.focus h3 a,.ev-title a{text-decoration:none}
+
+/* ---------- 报头 ---------- */
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+ margin-top:32px;padding:18px 0 14px;border-top:4px double var(--ink);border-bottom:1px solid var(--rule)}
+.kicker{margin:0 0 8px;font-size:10px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase}
+.masthead h1{margin:0;font-family:var(--serif);font-size:42px;line-height:1.1;letter-spacing:.02em;font-weight:400}
+.issue{text-align:right;font-size:12px;color:var(--muted);line-height:1.9}
+.issue b{display:block;font-size:15px;color:var(--ink);font-weight:500;letter-spacing:.02em}
+.summary{margin:18px 0 0;max-width:70ch;font-size:15px;line-height:1.85;color:var(--ink-2)}
+.summary b{color:var(--accent);font-weight:500}
+
+/* ---------- 概览数字 ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+ margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:12px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.2}
+.stat span{font-size:11px;letter-spacing:.1em;color:var(--muted)}
+
+/* ---------- 吸顶工具条 ---------- */
+.toolbar{position:sticky;top:calc(var(--nav-h) + 1px);z-index:30;display:flex;align-items:center;gap:10px;
+ flex-wrap:wrap;margin:20px -22px 0;padding:10px 22px;background:rgba(250,248,243,.94);
+ backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .field{display:flex;align-items:center;gap:8px}
+.toolbar input[type=search]{width:190px;padding:7px 11px;font:13px var(--sans);color:var(--ink);
+ background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);outline:none}
+.toolbar input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,58,36,.08)}
+.toolbar select{max-width:190px;padding:7px 9px;font:13px var(--sans);color:var(--ink);
+ background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);outline:none}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:5px 11px;font-size:12.5px;color:var(--ink-2);background:transparent;
+ border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:.15s ease;white-space:nowrap}
+.chip:hover{background:var(--hover);border-color:var(--rule)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .n{opacity:.55;margin-left:5px;font-size:11px}
+.count{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.count b{color:var(--ink);font-weight:500}
+
+/* ---------- 区块标题 ---------- */
+section{margin-top:34px;scroll-margin-top:calc(var(--nav-h) + 152px)}
+body > .wb-sidebar{max-height:calc(100vh - 96px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+ padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.sec-head h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:.04em}
+.sec-head .en{font-style:italic;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-left:10px}
+.sec-head .hint{font-size:11.5px;color:var(--muted)}
+.lede{margin:12px 0 16px;font-size:12.5px;color:var(--muted);line-height:1.8}
+
+/* ---------- 焦点卡片 ---------- */
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+ border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.focus article{display:flex;flex-direction:column;padding:18px 20px 20px;
+ border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.focus h3{flex:1 0 auto}
+.focus .no{font-size:10.5px;letter-spacing:.2em;color:var(--accent);margin-bottom:8px}
+.focus h3{margin:0 0 8px;font-family:var(--serif);font-size:19px;line-height:1.45;font-weight:400}
+.focus h3 a:hover{color:var(--accent)}
+.focus .meta{font-size:11.5px;color:var(--muted);line-height:1.7}
+.focus .meta b{color:var(--ink);font-weight:500}
+
+/* ---------- 事件列表 ---------- */
+.event{border-bottom:1px solid var(--line);padding:11px 2px}
+.event:first-child{border-top:none}
+.ev-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.ev-title{font-family:var(--serif);font-size:17px;line-height:1.5;font-weight:400}
+.ev-title .cat{margin-right:8px;font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;
+ color:var(--accent);vertical-align:.12em}
+.ev-meta{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ev-meta b{color:var(--ink);font-weight:500}
+.ev-sub{margin-top:5px;font-size:11.5px;color:var(--muted)}
+details.more{margin-top:6px}
+details.more summary{font-size:11.5px;color:var(--muted);cursor:pointer;list-style:none;display:inline-flex;gap:5px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"+";color:var(--accent);font-weight:500}
+details.more[open] summary:before{content:"−"}
+details.more ul{margin:8px 0 0;padding:0 0 0 16px;list-style:none;border-left:1px solid var(--line)}
+details.more li{font-size:12.5px;line-height:1.9;color:var(--ink-2)}
+details.more li .pl{font-size:10.5px;color:var(--muted);margin-left:6px}
+.more-btn{display:block;margin:18px auto 0;padding:8px 22px;font:12.5px var(--sans);color:var(--ink);
+ background:var(--card);border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.more-btn:hover{background:var(--hover)}
+
+/* ---------- 信息流 ---------- */
+.stream{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 132px 54px 44px;gap:12px;
+ align-items:center;padding:6px 4px;border-bottom:1px solid var(--line);transition:background .12s}
+.row:hover{background:var(--hover)}
+.row .t{font-size:13.5px;line-height:1.5;min-width:0}
+.row .t a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .plats{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;justify-content:flex-end}
+.badge{font-size:10px;padding:1px 6px;color:var(--ink-2);background:var(--tint);
+ border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.row .c{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.row .b{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.row .cat-dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:7px;
+ vertical-align:.22em;background:var(--rule)}
+.row[data-cat=tech] .cat-dot{background:#4a6fa5}
+.row[data-cat=finance] .cat-dot{background:#8a6d3b}
+.row[data-cat=world] .cat-dot{background:#8d4b3f}
+.row[data-cat=society] .cat-dot{background:#4f6b52}
+.row[data-cat=sports] .cat-dot{background:#5b5f8a}
+.row[data-cat=ent] .cat-dot{background:#a8577a}
+
+/* ---------- 平台视图 ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+ padding:14px 15px;box-shadow:var(--sh-sm);transition:.18s ease}
+.pcard:hover{box-shadow:var(--sh-md);transform:translateY(-2px)}
+.pcard h4{margin:0 0 2px;font-family:var(--serif);font-size:15px;font-weight:400;letter-spacing:.02em}
+.pcard .col{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.pcard ol{margin:9px 0 0;padding-left:16px;font-size:12px;line-height:1.75;color:var(--ink-2)}
+.pcard li{margin-bottom:3px}
+.pcard li a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .nm{float:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- 页脚 / 空态 ---------- */
+.empty{padding:22px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:52px;
+ padding-top:14px;border-top:3px double var(--ink);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.health{margin:14px 0 0;padding:9px 13px;font-size:12px;color:#7a3b16;
+ background:#fbeee6;border:1px solid #f0d3c4;border-radius:var(--r-sm)}
+.hidden{display:none!important}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.masthead,.stats,.summary{animation:rise .5s ease both}
+.summary{animation-delay:.07s}.stats{animation-delay:.14s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:1120px){
+ .row{grid-template-columns:1fr 104px 46px}
+ .row .c{display:none}
+}
 @media(max-width:900px){
- body{display:block;padding:0 20px 64px}
+ body{display:block;padding:0 18px 52px}
+ .toolbar .field:first-child{flex:1 1 100%}
+ .toolbar input[type=search]{width:100%}
+ .toolbar{row-gap:8px}
  body > .wrap{width:100%}
- body > .wb-sidebar{position:static;margin-top:48px}
- .wrap{max-width:900px;margin:0 auto}
+ body > .wb-sidebar{position:static;margin-top:44px}
+ .toolbar{margin:0 -18px;padding:10px 18px}
+ .masthead h1{font-size:34px}
+ .issue{text-align:left}
+}
+@media(max-width:1020px){
+ .focus{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
- body{padding:0 14px 44px}
- .masthead h1{font-size:30px}
- .issue{text-align:left}
  .focus{grid-template-columns:1fr}
- .focus article{border-left:none;border-top:1px solid var(--line);padding:18px 0}
- .focus article:first-child{border-top:none}
- .focus article:first-child h3{font-size:21px}
- .stat{min-width:50%;padding:10px 14px;border-left:none}
- .stat b{font-size:26px}
- .hide{display:none}
- .bar .nm{width:76px}.bar .v{width:76px}
+ .chip{padding:4px 9px;font-size:12px}
+ .chip .n{display:none}
+ .toolbar{gap:8px}
+ .pcard{min-width:0}
 }
-@media print{body{background:#fff}.masthead,.stats,.focus{animation:none}
- a{color:#000}tbody tr:hover td{background:transparent}}
+@media(max-width:640px){
+ .masthead h1{font-size:28px}
+ .focus article{border-right:none}
+ .row{grid-template-columns:1fr auto;row-gap:2px}
+ .row .plats{grid-column:1/-1;justify-content:flex-start}
+ .row .b{display:none}
+ .toolbar input[type=search]{width:100%}
+}
+@media print{body{background:#fff}.toolbar,.more-btn{display:none}}
 </style>
 """
 
@@ -258,16 +330,36 @@ def connect():
     return con
 
 
-def safe_url(url, domain):
-    """只信任期望域名及其子域的链接，防止第三方接口返回被篡改的地址。"""
-    if not url or not domain:
+def safe_url(url, domain=""):
+    """链接白名单校验。
+
+    早先只接受「平台主域及其子域」，是因为那时只对接了 11 个热榜；
+    现在源扩展到 47 个，很多源给的是自家短链或第三方转载地址，
+    按白名单一律丢弃会让大半条目失去链接。改为：
+      · 协议必须是 http/https；
+      · 主机名必须像正常公网域名（含点、非 localhost、非内网地址）；
+      · 命中平台主域时优先（在 fetch 里体现）。
+    """
+    if not url:
         return False
     try:
         p = urllib.parse.urlparse(url)
         if p.scheme not in ("http", "https"):
             return False
         host = (p.hostname or "").lower()
-        return host == domain or host.endswith("." + domain)
+        if not host or "." not in host:
+            return False
+        if host in ("localhost",) or host.startswith(("127.", "10.", "192.168.", "169.254.")):
+            return False
+        if host.startswith("172."):
+            second = host.split(".")[1]
+            if second.isdigit() and 16 <= int(second) <= 31:
+                return False
+        if domain:
+            d = domain.lower().lstrip("www.")
+            if host == d or host.endswith("." + d):
+                return True
+        return True
     except Exception:
         return False
 

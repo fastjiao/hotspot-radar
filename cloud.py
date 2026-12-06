@@ -1,22 +1,27 @@
 # -*- coding: utf-8 -*-
-"""
-社会热点雷达 · GitHub Actions 云端版（零第三方依赖）
+"""社会热点雷达 · GitHub Actions 云端版（零第三方依赖）
 
     python cloud.py collect   采集一次，合并写入 data/YYYY-MM-DD.json
     python cloud.py report    聚合当天，生成 docs/index.html 与 docs/day-YYYYMMDD.html
 
-日报每天生成一份，同一份 HTML 写两处：index.html 是最新一期，
-day-YYYYMMDD.html 是历史快照。往期索引由 archive.py 统一维护。
-与本机版的区别：云端容器每次运行后销毁，所以不用 SQLite，
-改为把每天的去重话题存成纯文本 JSON，由 workflow 提交回仓库。
-不需要 S3、API Key 或任何第三方包。
+数据源：以 newsnow 公共聚合接口为主（47 个频道，覆盖大众热榜与新闻/科技/财经），
+现有直连源作为补充，见 config.json。
+
+日报结构分三层：
+  1. 今日焦点    事件级（跨平台报道合并后的真实热度）
+  2. 事件要闻    按内容分类归档，可展开看同事件的所有原始标题
+  3. 全部条目    逐条信息流，支持搜索 / 分类 / 平台 / 排序
+另有「按平台浏览」区块，回答“每个源今天都在聊什么”。
 """
 import argparse
 import json
+import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import archive
+import events as ev
 import hotspot as h
 import site_nav
 
@@ -24,13 +29,31 @@ BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
 DOCS = BASE / "docs"
 BJ = timezone(timedelta(hours=8))
-# 聚合窗口（天）。1 = 日报；改成 3 就是三日滚动榜。
 DAYS = 1
+
+# 平台栏目（newsnow 的 column），平台分类按此分组
+COLUMN_LABEL = (("china", "中国·社会"), ("tech", "科技"), ("finance", "财经"),
+                ("world", "国际"), ("sports", "体育"))
 
 
 def now():
     return datetime.now(BJ)
 
+
+def esc(s):
+    return h.esc(s)
+
+
+def link(title, url, cls=""):
+    label = esc(title)
+    if url and url.startswith(("http://", "https://")):
+        c = ' class="%s"' % cls if cls else ""
+        return ('<a%s href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+                % (c, esc(url), label))
+    return label
+
+
+# ---------------------------------------------------------------- 采集
 
 def collect():
     cfg = h.load_config()
@@ -47,47 +70,58 @@ def collect():
             pass
     topics = doc.setdefault("topics", {})
 
-    total, ok = 0, 0
-    for pl in cfg["platforms"]:
-        if not pl.get("enabled", True):
-            continue
+    total, ok, fail = 0, [], []
+    plats = [p for p in cfg["platforms"] if p.get("enabled", True)]
+    print("collect: %d 个平台" % len(plats))
+    for pl in plats:
+        name = pl["name"]
         try:
             items = h.fetch(pl["id"], pl["domain"])
-            ok += 1
+            ok.append(name)
             total += len(items)
             for rank, title, url in items:
                 t = topics.get(title)
                 if t is None:
-                    t = {"count": 0, "platforms": [], "best": rank,
+                    t = {"count": 0, "platforms": [], "pids": [], "best": rank,
                          "first": ts, "last": ts, "url": url}
                     topics[title] = t
                 t["count"] += 1
-                if pl["name"] not in t["platforms"]:
-                    t["platforms"].append(pl["name"])
+                if name not in t["platforms"]:
+                    t["platforms"].append(name)
+                pids = t.setdefault("pids", [])
+                if pl["id"] not in pids:
+                    pids.append(pl["id"])
                 t["best"] = min(t["best"], rank)
                 t["last"] = ts
-                if url and not t["url"]:
+                if url and not t.get("url"):
                     t["url"] = url
         except Exception as e:
-            print("  %s failed: %s" % (pl["name"], str(e)[:100]))
+            fail.append(name)
+            print("  %-16s failed: %s" % (name[:16], str(e)[:90]))
+        time.sleep(float(cfg.get("request_interval", 0.15)))
 
     doc["runs"] = doc.get("runs", 0) + 1
     doc["date"] = day
+    doc["sources_ok"] = len(ok)
+    doc["sources_fail"] = len(fail)
+    doc["fail_names"] = fail[:12]
     path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
                     encoding="utf-8")
 
-    cutoff = (now() - timedelta(days=int(cfg["retention_days"]))).strftime("%Y-%m-%d")
+    keep = int(cfg.get("retention_days", 45))
+    cutoff = (now() - timedelta(days=keep)).strftime("%Y-%m-%d")
     for f in DATA.glob("20??-??-??.json"):
         if f.stem < cutoff:
             f.unlink()
-    print("collect: %d items / %d platforms ok / %d topics / %d runs on %s" %
-          (total, ok, len(topics), doc["runs"], day))
+
+    print("collect: %d items / %d ok / %d fail / %d topics / run %d / %.0f KB" % (
+        total, len(ok), len(fail), len(topics), doc["runs"],
+        path.stat().st_size / 1024.0))
 
 
 def merge_days(start):
-    merged = {}
-    runs = 0
-    day_rows = []
+    merged, runs = {}, 0
+    day_rows, ok_max, fail_names = [], 0, []
     for p in sorted(DATA.glob("20??-??-??.json")):
         if p.stem < start:
             continue
@@ -95,248 +129,358 @@ def merge_days(start):
             doc = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
-        topics = doc.get("topics", {})
+        topics = doc.get("topics") or {}
         runs += doc.get("runs", 0)
+        ok_max = max(ok_max, doc.get("sources_ok", 0))
+        if doc.get("fail_names"):
+            fail_names = doc["fail_names"]
         day_rows.append((p.stem, doc.get("runs", 0), len(topics)))
         for title, t in topics.items():
             m = merged.get(title)
             if m is None:
-                m = {"count": 0, "platforms": [], "best": t["best"],
-                     "first": t["first"], "last": t["last"], "url": t.get("url", "")}
+                m = {"count": 0, "platforms": [], "pids": [],
+                     "best": t["best"], "first": t["first"], "last": t["last"],
+                     "url": t.get("url", "")}
                 merged[title] = m
             m["count"] += t["count"]
-            for pl in t["platforms"]:
+            for pl in t.get("platforms") or []:
                 if pl not in m["platforms"]:
                     m["platforms"].append(pl)
+            for pid in t.get("pids") or []:
+                if pid not in m["pids"]:
+                    m["pids"].append(pid)
             m["best"] = min(m["best"], t["best"])
-            if t["first"] < m["first"]:
+            if t.get("first", "") < m["first"]:
                 m["first"] = t["first"]
-            if t["last"] > m["last"]:
+            if t.get("last", "") > m["last"]:
                 m["last"] = t["last"]
             if t.get("url") and not m["url"]:
                 m["url"] = t["url"]
-    return merged, runs, day_rows
+    return merged, runs, day_rows, ok_max, fail_names
 
 
-def classify(title):
-    """按关键词把话题归入主题分类；未命中归「其他」。
+# ---------------------------------------------------------------- 渲染
 
-    分类名本身是固定词表，但页面只展示当天实际出现过的分类
-    （动态显隐），所以用户看到的分类是随内容每天变化的。
-    """
-    t = title.lower()
-    rules = (
-        ("国际·外交", ("apec", "g20", "关税", "特朗普", "中美", "中美关系",
-                       "普京", "乌克兰", "俄乌", "联合国", "外交", "访华", "巴以", "以色列",
-                       "金砖", "上合", "欧盟", "北约", "制裁")),
-        ("科技·AI", ("ai", "人工智能", "大模型", "gpt", "openai", "deepseek",
-                     "芯片", "半导体", "算力", "机器人", "马斯克", "苹果", "华为",
-                     "自动驾驶", "量子", "卫星", "航天", "火箭", "5g", "6g", "模型")),
-        ("财经", ("股市", "股票", "a股", "港股", "美股", "基金", "央行", "降息",
-                  "加息", "汇率", "人民币", "黄金", "楼市", "房价", "地产", "财报",
-                  "上市公司", "ipo", "债券", "物价", "cpi", "通胀")),
-        ("社会民生", ("教育", "医疗", "医保", "养老", "房价", "就业", "工资",
-                      "食品安全", "交通", "事故", "灾害", "地震", "天气", "台风",
-                      "疫情", "疫苗", "结婚", "离婚", "生育", "高考", "考研")),
-        ("体育·娱乐", ("世界杯", "足球", "篮球", "nba", "cba", "奥运会", "亚运会",
-                       "电竞", "电影", "电视剧", "综艺", "明星", "歌手", "演唱会",
-                       "票房", "游戏", "动漫")),
-    )
-    for cat, kws in rules:
-        for kw in kws:
-            if kw in t:
-                return cat
-    return "其他"
+def cjk_ratio(s):
+    """标题里中文占比。焦点区优先中文标题，避免英文源霸占头条。"""
+    s = str(s)
+    if not s:
+        return 0.0
+    cjk = sum(1 for ch in s if "\u4e00" <= ch <= "\u9fff")
+    return cjk / float(len(s))
 
 
-def render(top, merged, runs, start, top_n):
+def pick_focus(evs, n=6):
+    """先挑中文事件，数量不够再用英文事件补足。"""
+    zh = [e for e in evs if cjk_ratio(e["title"]) >= 0.45]
+    en = [e for e in evs if cjk_ratio(e["title"]) < 0.45]
+    return (zh + en)[:n]
+
+
+
+def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     end = now()
-    period = "%s 00:00 ~ 23:59" % start
-    raw = sum(t["count"] for t in merged.values())
-    platforms = set()
-    for t in merged.values():
-        for p in t["platforms"]:
-            platforms.add(p)
     issue = "%s 周%s" % (end.strftime("%Y-%m-%d"), "一二三四五六日"[end.weekday()])
-    # 给每个话题打上主题分类，供筛选使用
+    period = "%s 00:00 ~ 23:59" % start
+    plats_cfg = [p for p in cfg["platforms"] if p.get("enabled", True)]
+    pid2name = dict((p["id"], p["name"]) for p in plats_cfg)
+    pid2col = dict((p["id"], p.get("column", "")) for p in plats_cfg)
+    used_pids = Counter()
+    for t in merged.values():
+        for pid in t.get("pids") or []:
+            used_pids[pid] += 1
+    raw = sum(t["count"] for t in merged.values())
+    plat_count = len(used_pids)
+    cat_count = Counter(e["cat"] for e in evs)
+
+    top_events = pick_focus(evs, 6)
+    focus_titles = set(e["title"] for e in top_events)
+    # 事件列表只铺热度前 200 个：再往后的事件单条报道数已很弱，
+    # 由「全部条目」兜底，避免页面被重复内容撑到 1MB 以上。
+    rest = [e for e in evs if e["title"] not in focus_titles]
+    # 中文标题优先，英文源（Hacker News / Product Hunt）不该占据要闻前排
+    rest.sort(key=lambda e: (cjk_ratio(e["title"]) < 0.45, -e["score"]))
+    rest_events = rest[:200]
+
+    # 平台视图：每个平台当天上榜的条目（按最好榜位取前 6）
+    by_pid = {}
     for title, t in merged.items():
-        t["cat"] = classify(title)
+        for pid in t.get("pids") or []:
+            by_pid.setdefault(pid, []).append((t["best"], title, t.get("url", "")))
+    for pid in by_pid:
+        by_pid[pid].sort()
 
-    parts = [
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<title>社会热点日报 · %s</title>' % h.esc(issue), h.STYLE,
-        site_nav.head_css(), archive.head_css(),
-        '</head><body>', site_nav.nav_html("radar"), '<div class="wrap">',
-        '<header class="masthead">',
-        '<div><p class="kicker">DAILY PUBLIC ATTENTION DIGEST</p>',
-        '<h1>社会热点日报</h1></div>',
-        '<div class="issue"><b>%s</b>统计周期 %s<br>每日更新 · 云端生成</div>' %
-        (h.esc(issue), h.esc(period)),
-        '</header>',
-        '<div class="dateline">',
-        '<span>数据源 <b>%d 个公开热榜平台</b></span>' % len(platforms),
-        '<span>生成于 <b>%s</b></span>' % h.esc(end.strftime("%Y-%m-%d %H:%M")),
-        '<span>今日收录 <b>%d</b> 个话题</span>' % len(merged),
-        '</div>',
-        '<div class="stats">',
-    ]
-    for label, val in (("采集批次", runs), ("原始条目", raw),
-                       ("去重话题", len(merged)), ("覆盖平台", len(platforms))):
-        parts.append('<div class="stat"><b>%s</b><span>%s</span></div>' % (val, label))
-    parts.append('</div>')
+    cats_present = [c for c in ev.CAT_ORDER if cat_count.get(c)]
 
-    if top:
-        # 当天实际出现过的分类（按规则定义顺序 + 其他兜底）
-        cat_order = ("国际·外交", "科技·AI", "财经", "社会民生", "体育·娱乐")
-        cats_present = [c for c in cat_order
-                        if any(t["cat"] == c for _, t in merged.items())]
-        if any(t["cat"] == "其他" for _, t in merged.items()):
-            cats_present.append("其他")
-        parts.append('<div class="focus-head">')
-        parts.append('<h2>今日焦点<span class="en">Editor\'s pick</span></h2>')
-        parts.append('<label class="filter"><span>筛选主题</span><select id="cat-filter">'
-                     '<option value="all">全部话题</option>')
-        for c in cats_present:
-            parts.append('<option value="%s">%s</option>' % (h.esc(c), h.esc(c)))
-        parts.append('</select></label>')
-        parts.append('</div>')
-        parts.append('<p class="lede">按出现次数、跨平台覆盖与最佳排名综合排序，取前三条。'
-                     '可用右上角下拉按主题筛选，焦点与下方榜单联动。</p>')
-        parts.append('<div class="focus">')
-        for i, (title, t) in enumerate(top[:3], 1):
-            parts.append('<article data-cat="%s"><div class="no">焦点 %02d</div>' %
-                         (h.esc(t["cat"]), i))
-            parts.append('<h3>%s</h3>' % h.make_link(title, t["url"]))
-            parts.append('<div class="meta">%s · 出现 %d 次 · %d 个平台 · 最佳第 %d 名</div>' %
-                         (h.esc(t["cat"]), t["count"], len(t["platforms"]), t["best"]))
-            parts.append('</article>')
-        parts.append('</div>')
-
-    parts.append('<section class="rank-section">')
-    parts.append('<h2 id="rank-head">热度榜单<span class="en">Ranking</span></h2>')
-    rest = top[3:]
-    if not top:
-        parts.append('<div class="empty">暂无数据。采集 workflow 运行几次后这里就会有内容。</div>')
-    elif not rest:
-        parts.append('<div class="empty">今日话题较少，已全部列于上方焦点区。</div>')
+    # 一句话摘要：最热事件 + 覆盖总量
+    if evs:
+        lead = "今日最受关注的是「%s」，%d 个平台共 %d 条报道。" % (
+            evs[0]["title"], len(evs[0]["platforms"]), len(evs[0]["items"]))
     else:
-        parts.append('<p class="lede">点击话题所在整行即可跳转原榜单；点击列表头可排序，'
-                     '再点一次反转方向。向下滚动时标题与表头会吸附在页面顶部。</p>')
-        parts.append('<table class="sortable" id="ranking"><thead><tr>'
-                     '<th class="sortable" data-col="0" data-type="num" data-first="asc" title="按序号排序">序</th>'
-                     '<th class="sortable" data-col="1" data-type="text" data-first="asc" title="按话题名称排序">话题</th>'
-                     '<th class="sortable" data-col="2" data-type="num" data-first="desc" title="按出现次数排序">出现</th>'
-                     '<th class="sortable" data-col="3" data-type="num" data-first="desc" title="按上榜平台数排序">上榜平台</th>'
-                     '<th class="sortable" data-col="4" data-type="num" data-first="asc" title="按最佳排名排序">最佳</th>'
-                     '<th class="sortable hide" data-col="5" data-type="text" data-first="asc" title="按首次出现时间排序">首次出现</th>'
-                     '</tr></thead><tbody>')
-        for i, (title, t) in enumerate(rest, 4):
-            tags = "".join('<span class="tag">%s</span>' % h.esc(p)
-                           for p in sorted(t["platforms"]))
-            first = t["first"][:16].replace("T", " ")
-            url = t["url"] if t["url"] and t["url"].startswith(("http://", "https://")) else ""
-            parts.append(
-                "<tr data-cat='%s' data-href='%s'>"
-                "<td class='rank' data-v='%d'>%d</td>"
-                "<td class='topic' data-v='%s'>%s</td>"
-                "<td class='num' data-v='%d'>%d</td>"
-                "<td data-v='%d'>%s</td>"
-                "<td class='num' data-v='%d'>%d</td>"
-                "<td class='num hide' data-v='%s'>%s</td></tr>" %
-                (h.esc(t["cat"]), h.esc(url),
-                 i, i, h.esc(title), h.make_link(title, t["url"]),
-                 t["count"], t["count"], len(t["platforms"]), tags,
-                 t["best"], t["best"], h.esc(first), h.esc(first)))
-        parts.append('</tbody></table>')
-    parts.append('</section>')
+        lead = "今日暂无足够数据生成摘要，等待下一轮采集。"
 
-    parts.append('<div class="foot"><span>社会热点日报 · 由 GitHub Actions 每日生成 · '
-                 '数据源 newsnow 公共热榜接口</span>'
-                 '<span>仅汇总公开标题与链接，不含任何账号或密钥 · %s</span></div>' %
-                 h.esc(end.strftime("%Y")))
-    parts.append('</div>')
-    parts.append(archive.widget("daily", start))
-    parts.append("""<script>
+    P = []
+    P.append('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">')
+    P.append('<meta name="viewport" content="width=device-width,initial-scale=1">')
+    P.append('<title>社会热点日报 · %s</title>' % esc(issue))
+    P.append(h.STYLE)
+    P.append(site_nav.head_css())
+    P.append(archive.head_css())
+    P.append('</head><body>')
+    P.append(site_nav.nav_html("radar"))
+    P.append('<div class="wrap">')
+
+    P.append('<header class="masthead">')
+    P.append('<div><p class="kicker">DAILY PUBLIC ATTENTION DIGEST</p>')
+    P.append('<h1>社会热点日报</h1></div>')
+    P.append('<div class="issue"><b>%s</b>统计周期 %s<br>每日 20:43 自动生成</div>'
+             % (esc(issue), esc(period)))
+    P.append('</header>')
+
+    P.append('<p class="summary">%s</p>' % esc(lead))
+
+    P.append('<div class="stats">')
+    for label, val in (("覆盖平台", plat_count), ("采集批次", runs),
+                       ("原始条目", raw), ("归并事件", len(evs))):
+        P.append('<div class="stat"><b>%s</b><span>%s</span></div>' % (val, label))
+    P.append('</div>')
+
+    if fail_names:
+        P.append('<p class="health">本次有 %d 个源未能取到数据（%s）。'
+                 '缺失属偶发，下一轮会自动重试。</p>'
+                 % (len(fail_names), esc("、".join(fail_names))))
+
+    # ---------------- 工具条 ----------------
+    P.append('<div class="toolbar" id="toolbar">')
+    P.append('<div class="field"><input type="search" id="q" '
+             'placeholder="搜索标题…" autocomplete="off"></div>')
+    P.append('<div class="chips" id="cat-chips">')
+    P.append('<button class="chip" data-cat="all" aria-pressed="true">全部</button>')
+    for c in cats_present:
+        P.append('<button class="chip" data-cat="%s" aria-pressed="false">%s'
+                 '<span class="n">%d</span></button>'
+                 % (c, esc(ev.CAT_LABEL[c]), cat_count[c]))
+    P.append('</div>')
+    P.append('<div class="field"><select id="plat"><option value="all">全部平台</option>')
+    for col, col_label in COLUMN_LABEL:
+        ids = [p["id"] for p in plats_cfg if p.get("column") == col and used_pids.get(p["id"])]
+        if not ids:
+            continue
+        P.append('<optgroup label="%s">' % esc(col_label))
+        for pid in ids:
+            P.append('<option value="%s">%s（%d）</option>'
+                     % (esc(pid), esc(pid2name[pid]), used_pids[pid]))
+        P.append('</optgroup>')
+    P.append('</select></div>')
+    P.append('<div class="field"><select id="sort">'
+             '<option value="hot">按热度</option>'
+             '<option value="new">按最新</option>'
+             '<option value="count">按上榜次数</option>'
+             '</select></div>')
+    P.append('<span class="count" id="count"></span>')
+    P.append('</div>')
+
+    # ---------------- 今日焦点 ----------------
+    P.append('<section id="focus-sec">')
+    P.append('<div class="sec-head"><h2>今日焦点<span class="en">Lead</span></h2>'
+             '<span class="hint">跨平台报道合并后排序，而非单条标题的热度</span></div>')
+    P.append('<div class="focus" id="focus">')
+    for i, e in enumerate(top_events, 1):
+        P.append('<article data-cat="%s" data-pid="%s" data-text="%s">'
+                 % (e["cat"], " ".join(e["pids"]), esc(" ".join(e["items"]))))
+        P.append('<div class="no">焦点 %02d</div>' % i)
+        P.append('<h3>%s</h3>' % link(e["title"], e["url"]))
+        P.append('<div class="meta">%s · <b>%d</b> 个平台 · <b>%d</b> 条报道 · 最高第 <b>%d</b> 位</div>'
+                 % (esc(ev.CAT_LABEL[e["cat"]]), len(e["platforms"]),
+                    len(e["items"]), e["best"]))
+        P.append('</article>')
+    P.append('</div></section>')
+
+    # ---------------- 事件要闻 ----------------
+    P.append('<section id="events-sec">')
+    P.append('<div class="sec-head"><h2>事件要闻<span class="en">Events</span></h2>'
+             '<span class="hint">同一件事的多家报道已合并，展开可见全部原始标题</span></div>')
+    P.append('<div id="events">')
+    for e in rest_events:
+        plats = "、".join(e["platforms"][:3]) + ("…" if len(e["platforms"]) > 3 else "")
+        P.append('<div class="event" data-cat="%s" data-pid="%s" data-text="%s" '
+                 'data-best="%d" data-count="%d" data-time="%s">'
+                 % (e["cat"], " ".join(e["pids"]), esc(" ".join(e["items"][:3])),
+                    e["best"], len(e["items"]), esc(e["last"] or "")))
+        P.append('<div class="ev-main"><div class="ev-title">'
+                 '<span class="cat">%s</span>%s</div>' % (esc(ev.CAT_LABEL[e["cat"]]),
+                                                          link(e["title"], e["url"])))
+        P.append('<div class="ev-meta"><b>%d</b> 平台 · <b>%d</b> 条 · 最高 %d</div></div>'
+                 % (len(e["platforms"]), len(e["items"]), e["best"]))
+        P.append('<div class="ev-sub">%s</div>' % esc(plats))
+        if len(e["items"]) > 1:
+            P.append('<details class="more"><summary>其余 %d 条报道</summary><ul>'
+                     % (len(e["items"]) - 1))
+            for t in e["items"][1:]:
+                v = merged.get(t) or {}
+                P.append('<li>%s<span class="pl">%s</span></li>'
+                         % (link(t, v.get("url", "")),
+                            esc("、".join(v.get("platforms") or [])[:40])))
+            P.append('</ul></details>')
+        P.append('</div>')
+    P.append('</div>')
+    if len(rest_events) > 20:
+        P.append('<button class="more-btn" id="ev-more">展开更多事件</button>')
+    P.append('</section>')
+
+    # ---------------- 全部条目 ----------------
+    rows = sorted(merged.items(), key=lambda kv: (-kv[1]["count"], kv[1]["best"]))
+    P.append('<section id="stream-sec">')
+    P.append('<div class="sec-head"><h2>全部条目<span class="en">Everything</span></h2>'
+             '<span class="hint">%d 条原始标题 · 点标题直达原文</span></div>' % len(rows))
+    P.append('<div class="stream" id="stream">')
+    for title, t in rows:
+        cat = ev.classify(title, [pid2col.get(p, "") for p in t.get("pids") or []])
+        P.append('<div class="row" data-cat="%s" data-pid="%s" data-count="%d" '
+                 'data-best="%d" data-time="%s">'
+                 % (cat, " ".join(t.get("pids") or []), t["count"], t["best"],
+                    esc(t.get("last", ""))))
+        P.append('<div class="t"><span class="cat-dot"></span>%s</div>'
+                 % link(title, t.get("url", "")))
+        shown = t["platforms"][:2]
+        extra = len(t["platforms"]) - len(shown)
+        badges = "".join('<span class="badge">%s</span>' % esc(x) for x in shown)
+        if extra > 0:
+            badges += '<span class="badge">+%d</span>' % extra
+        P.append('<div class="plats" title="%s">%s</div>'
+                 % (esc("、".join(t["platforms"])), badges))
+        P.append('<div class="c">%d 次</div>' % t["count"])
+        P.append('<div class="b">%d</div>' % t["best"])
+        P.append('</div>')
+    P.append('</div>')
+    P.append('<button class="more-btn" id="st-more">显示更多</button>')
+    P.append('</section>')
+
+    # ---------------- 按平台 ----------------
+    P.append('<section id="plats-sec">')
+    P.append('<div class="sec-head"><h2>按平台浏览<span class="en">By source</span></h2>'
+             '<span class="hint">每个源当天在聊什么，按栏目分组</span></div>')
+    for col, col_label in COLUMN_LABEL:
+        ids = [p["id"] for p in plats_cfg if p.get("column") == col and by_pid.get(p["id"])]
+        if not ids:
+            continue
+        P.append('<p class="lede">%s</p>' % esc(col_label))
+        P.append('<div class="pgrid">')
+        for pid in ids:
+            items = by_pid[pid][:5]
+            P.append('<div class="pcard"><h4>%s<span class="nm">%d</span></h4>'
+                     '<div class="col">%s</div><ol>'
+                     % (esc(pid2name[pid]), len(by_pid[pid]), esc(col_label)))
+            for best, title, url in items:
+                P.append('<li>%s</li>' % link(title, url))
+            P.append('</ol></div>')
+        P.append('</div>')
+    P.append('</section>')
+
+    P.append('<div class="foot"><span>社会热点日报 · GitHub Actions 每日生成 · '
+             '数据源 newsnow 公共聚合接口（%d 个频道）</span>'
+             '<span>仅汇总公开标题与链接，不含账号与密钥 · %s</span></div>'
+             % (plat_count, end.strftime("%Y")))
+    P.append('</div>')
+    P.append(archive.widget("daily", start))
+    P.append(_SCRIPT)
+    P.append('</body></html>')
+    return "".join(P)
+
+
+_SCRIPT = """<script>
 (function(){
-  var head=document.getElementById('rank-head');
-  if(head){document.documentElement.style.setProperty('--head-h',head.offsetHeight+'px');}
   var nav=document.querySelector('.wb-nav');
   if(nav){document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px');}
-  document.querySelectorAll('table.sortable').forEach(function(table){
-    var tbody=table.tBodies[0];
-    var ths=Array.prototype.slice.call(table.querySelectorAll('thead th.sortable'));
-    ths.forEach(function(th){
-      th.setAttribute('tabindex','0');
-      th.setAttribute('role','button');
-      function sortIt(){
-        var col=parseInt(th.getAttribute('data-col'),10);
-        var type=th.getAttribute('data-type');
-        var dir=th.getAttribute('data-dir');
-        dir=dir?(dir==='asc'?'desc':'asc'):(th.getAttribute('data-first')||'asc');
-        ths.forEach(function(o){o.removeAttribute('data-dir');o.removeAttribute('aria-sort');});
-        th.setAttribute('data-dir',dir);
-        th.setAttribute('aria-sort',dir==='asc'?'ascending':'descending');
-        var rows=Array.prototype.slice.call(tbody.rows);
-        rows.sort(function(a,b){
-          var av=String(a.cells[col].getAttribute('data-v')||a.cells[col].textContent).trim();
-          var bv=String(b.cells[col].getAttribute('data-v')||b.cells[col].textContent).trim();
-          var r=0;
-          if(type==='num'){r=(parseFloat(av)||0)-(parseFloat(bv)||0);}
-          else{r=av.localeCompare(bv,'zh-CN');}
-          if(r===0){
-            var ai=parseInt(a.cells[0].getAttribute('data-v'),10)||0;
-            var bi=parseInt(b.cells[0].getAttribute('data-v'),10)||0;
-            return ai-bi;
-          }
-          return dir==='asc'?r:-r;
-        });
-        rows.forEach(function(row){tbody.appendChild(row);});
-      }
-      th.addEventListener('click',sortIt);
-      th.addEventListener('keydown',function(e){
-        if(e.key==='Enter'||e.key===' '){e.preventDefault();sortIt();}
-      });
-    });
-  });
+  var bar=document.getElementById('toolbar');
+  if(bar){document.documentElement.style.setProperty('--bar-h',bar.offsetHeight+'px');}
 
-  // 整行点击跳转：点击榜单任意一行（含序号格）打开话题链接
-  document.querySelectorAll('tr[data-href]').forEach(function(row){
-    var href=row.getAttribute('data-href');
-    if(!href){return;}
-    row.style.cursor='pointer';
-    row.setAttribute('tabindex','0');
-    row.setAttribute('role','link');
-    row.addEventListener('click',function(e){
-      // 若点击落在行内真实链接上，交给链接自身处理，避免重复打开
-      if(e.target && e.target.closest && e.target.closest('a')){return;}
-      window.open(href,'_blank','noopener');
-    });
-    row.addEventListener('keydown',function(e){
-      if(e.key==='Enter'){window.open(href,'_blank','noopener');}
-    });
-  });
+  var state={q:'',cat:'all',pid:'all',sort:'hot'};
+  var evList=Array.prototype.slice.call(document.querySelectorAll('#events .event'));
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#focus article'));
+  var rows=Array.prototype.slice.call(document.querySelectorAll('#stream .row'));
+  var evShown=20, stShown=60;
+  var evMore=document.getElementById('ev-more');
+  var stMore=document.getElementById('st-more');
+  var countEl=document.getElementById('count');
 
-  // 主题筛选：焦点卡片与热度榜单联动
-  var sel=document.getElementById('cat-filter');
-  if(sel){
-    function applyFilter(){
-      var v=sel.value;
-      document.querySelectorAll('.focus article').forEach(function(card){
-        var show=(v==='all')||(card.getAttribute('data-cat')===v);
-        card.style.display=show?'':'none';
-      });
-      document.querySelectorAll('#ranking tbody tr').forEach(function(row){
-        var show=(v==='all')||(row.getAttribute('data-cat')===v);
-        row.style.display=show?'':'none';
-      });
-    }
-    sel.addEventListener('change',applyFilter);
+  function textOf(el){
+    var d=el.getAttribute('data-text');
+    return (d!==null?d:el.textContent||'').toLowerCase();
   }
+  function match(el){
+    if(state.cat!=='all' && el.getAttribute('data-cat')!==state.cat) return false;
+    if(state.pid!=='all'){
+      var pids=(el.getAttribute('data-pid')||'').split(' ');
+      if(pids.indexOf(state.pid)<0) return false;
+    }
+    if(state.q && textOf(el).indexOf(state.q)<0) return false;
+    return true;
+  }
+  function sortRows(list){
+    if(state.sort==='hot') return;
+    list.sort(function(a,b){
+      if(state.sort==='new'){
+        return String(b.getAttribute('data-time')||'').localeCompare(String(a.getAttribute('data-time')||''));
+      }
+      return (parseFloat(b.getAttribute('data-count'))||0)-(parseFloat(a.getAttribute('data-count'))||0);
+    });
+  }
+  function apply(){
+    var shown=0;
+    cards.forEach(function(c){var ok=match(c); c.classList.toggle('hidden',!ok); if(ok) shown++;});
+    var evVisible=0;
+    evList.forEach(function(e){
+      var ok=match(e);
+      e._ok=ok;
+      if(!ok){e.classList.add('hidden');return;}
+      evVisible++;
+      var vis=evVisible<=evShown;
+      e.classList.toggle('hidden',!vis);
+    });
+    if(evMore){evMore.classList.toggle('hidden',evVisible<=evShown);}
+    var stVisible=0;
+    rows.forEach(function(r){
+      var ok=match(r); r._ok=ok;
+      if(!ok){r.classList.add('hidden');return;}
+      stVisible++;
+      r.classList.toggle('hidden',stVisible>stShown);
+    });
+    if(stMore){stMore.classList.toggle('hidden',stVisible<=stShown);}
+    if(countEl){countEl.innerHTML='事件 <b>'+evVisible+'</b> · 条目 <b>'+stVisible+'</b>';}
+  }
+  document.querySelectorAll('#cat-chips .chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      document.querySelectorAll('#cat-chips .chip').forEach(function(o){o.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      state.cat=chip.getAttribute('data-cat');
+      evShown=20; stShown=60; apply();
+    });
+  });
+  var q=document.getElementById('q');
+  if(q){var t; q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){
+    state.q=q.value.trim().toLowerCase(); evShown=20; stShown=60; apply();},140);});}
+  var pl=document.getElementById('plat');
+  if(pl){pl.addEventListener('change',function(){state.pid=pl.value; evShown=20; stShown=60; apply();});}
+  var so=document.getElementById('sort');
+  if(so){so.addEventListener('change',function(){
+    state.sort=so.value;
+    var box=document.getElementById('stream');
+    var shown=[],hidden=[];
+    rows.forEach(function(r){ (r._ok===false?hidden:shown).push(r); });
+    sortRows(shown);
+    shown.concat(hidden).forEach(function(r){box.appendChild(r);});
+  });}
+  if(evMore){evMore.addEventListener('click',function(){evShown+=30; apply();});}
+  if(stMore){stMore.addEventListener('click',function(){stShown+=120; apply();});}
+  document.querySelectorAll('#stream .row').forEach(function(row){
+    row.addEventListener('dblclick',function(){
+      var a=row.querySelector('a'); if(a) window.open(a.href,'_blank','noopener');
+    });
+  });
+  apply();
 })();
-</script>""")
-    parts.append('</body></html>')
-    return "".join(parts)
+</script>"""
 
 
 def report():
@@ -344,19 +488,18 @@ def report():
     DATA.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
     start = (now() - timedelta(days=DAYS - 1)).strftime("%Y-%m-%d")
-    merged, runs, _ = merge_days(start)
-    ranked = sorted(merged.items(),
-                    key=lambda kv: (-h.topic_score(kv[1]), -kv[1]["count"], kv[0]))
-    top_n = max(1, min(200, int(cfg["top_n"])))
+    merged, runs, _day_rows, ok_sources, fail_names = merge_days(start)
+    pid2col = dict((p["id"], p.get("column", ""))
+                   for p in cfg["platforms"] if p.get("enabled", True))
+    evs = ev.build_events(merged, pid2col)
     stamp = now().strftime("%Y%m%d")
     day_file = "day-%s.html" % stamp
-    # 把本期快照提前登记进索引，页面内嵌的往期列表才不会缺当期
     archive.refresh(extra=[("daily", day_file, stamp)])
-    html = render(ranked[:top_n], merged, runs, start, top_n)
+    html = render(merged, evs, runs, start, ok_sources, fail_names, cfg)
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     (DOCS / day_file).write_text(html, encoding="utf-8")
-    print("report: %s / %d topics / %d runs / day-%s.html %.1f KB" %
-          (start, len(merged), runs, stamp, len(html.encode("utf-8")) / 1024.0))
+    print("report: %s / %d topics / %d events / %d runs / day-%s.html %.1f KB" % (
+        start, len(merged), len(evs), runs, stamp, len(html.encode("utf-8")) / 1024.0))
 
 
 def main():

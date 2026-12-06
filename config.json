@@ -1,20 +1,342 @@
 {
-  "collect_times": ["09:00", "13:00", "20:00"],
+  "collect_times": [
+    "09:00",
+    "13:00",
+    "20:00"
+  ],
   "report_time": "20:30",
-  "top_n": 60,
-  "retention_days": 120,
-  "request_interval": 0.6,
+  "top_n": 120,
+  "retention_days": 21,
+  "request_interval": 0.15,
   "platforms": [
-    {"id": "toutiao", "name": "今日头条", "domain": "toutiao.com", "enabled": true},
-    {"id": "baidu", "name": "百度热搜", "domain": "baidu.com", "enabled": true},
-    {"id": "wallstreetcn-hot", "name": "华尔街见闻", "domain": "wallstreetcn.com", "enabled": true},
-    {"id": "thepaper", "name": "澎湃新闻", "domain": "thepaper.cn", "enabled": true},
-    {"id": "bilibili-hot-search", "name": "B站热搜", "domain": "bilibili.com", "enabled": true},
-    {"id": "cls-hot", "name": "财联社", "domain": "cls.cn", "enabled": true},
-    {"id": "ifeng", "name": "凤凰网", "domain": "ifeng.com", "enabled": true},
-    {"id": "tieba", "name": "贴吧", "domain": "baidu.com", "enabled": true},
-    {"id": "weibo", "name": "微博", "domain": "weibo.com", "enabled": true},
-    {"id": "douyin", "name": "抖音", "domain": "douyin.com", "enabled": true},
-    {"id": "zhihu", "name": "知乎", "domain": "zhihu.com", "enabled": true}
+    {
+      "id": "baidu",
+      "name": "百度热搜",
+      "domain": "baidu.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "bilibili-hot-search",
+      "name": "哔哩哔哩",
+      "domain": "bilibili.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "douyin",
+      "name": "抖音",
+      "domain": "douyin.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "qqvideo-tv-hotsearch",
+      "name": "腾讯视频",
+      "domain": "v.qq.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "tieba",
+      "name": "百度贴吧",
+      "domain": "tieba.baidu.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "toutiao",
+      "name": "今日头条",
+      "domain": "toutiao.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "weibo",
+      "name": "微博",
+      "domain": "weibo.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "iqiyi-hot-ranklist",
+      "name": "爱奇艺",
+      "domain": "iqiyi.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "chongbuluo-latest",
+      "name": "虫部落",
+      "domain": "chongbuluo.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "douban",
+      "name": "豆瓣",
+      "domain": "douban.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "freebuf",
+      "name": "Freebuf",
+      "domain": "freebuf.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "nowcoder",
+      "name": "牛客",
+      "domain": "nowcoder.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "thepaper",
+      "name": "澎湃新闻",
+      "domain": "thepaper.cn",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "zhihu",
+      "name": "知乎",
+      "domain": "zhihu.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "tencent-hot",
+      "name": "腾讯新闻",
+      "domain": "news.qq.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "chongbuluo-hot",
+      "name": "虫部落",
+      "domain": "chongbuluo.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "ifeng",
+      "name": "凤凰网",
+      "domain": "ifeng.com",
+      "column": "china",
+      "enabled": true
+    },
+    {
+      "id": "aihot",
+      "name": "AIHOT",
+      "domain": "aihot.news",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "domain": "news.ycombinator.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "domain": "ithome.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "juejin",
+      "name": "稀土掘金",
+      "domain": "juejin.cn",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "domain": "sspai.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "v2ex-share",
+      "name": "V2EX",
+      "domain": "v2ex.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "coolapk",
+      "name": "酷安",
+      "domain": "coolapk.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "pcbeta-windows11",
+      "name": "远景论坛",
+      "domain": "bbs.pcbeta.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "producthunt",
+      "name": "Product Hunt",
+      "domain": "producthunt.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "solidot",
+      "name": "Solidot",
+      "domain": "solidot.org",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "github-trending-today",
+      "name": "Github",
+      "domain": "github.com",
+      "column": "tech",
+      "enabled": true
+    },
+    {
+      "id": "cls-depth",
+      "name": "财联社",
+      "domain": "cls.cn",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "cls-telegraph",
+      "name": "财联社",
+      "domain": "cls.cn",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "fastbull-express",
+      "name": "法布财经",
+      "domain": "fastbull.cn",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "fastbull-news",
+      "name": "法布财经",
+      "domain": "fastbull.cn",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "jin10",
+      "name": "金十数据",
+      "domain": "jin10.com",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "mktnews-flash",
+      "name": "MKTNews",
+      "domain": "mktnews.net",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "wallstreetcn-quick",
+      "name": "华尔街见闻",
+      "domain": "wallstreetcn.com",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "wallstreetcn-news",
+      "name": "华尔街见闻",
+      "domain": "wallstreetcn.com",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "gelonghui",
+      "name": "格隆汇",
+      "domain": "gelonghui.com",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "cls-hot",
+      "name": "财联社",
+      "domain": "cls.cn",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "wallstreetcn-hot",
+      "name": "华尔街见闻",
+      "domain": "wallstreetcn.com",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "xueqiu-hotstock",
+      "name": "雪球",
+      "domain": "xueqiu.com",
+      "column": "finance",
+      "enabled": true
+    },
+    {
+      "id": "cankaoxiaoxi",
+      "name": "参考消息",
+      "domain": "china.cankaoxiaoxi.com",
+      "column": "world",
+      "enabled": true
+    },
+    {
+      "id": "kaopu",
+      "name": "靠谱新闻",
+      "domain": "kaopu.news",
+      "column": "world",
+      "enabled": true
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "domain": "store.steampowered.com",
+      "column": "world",
+      "enabled": true
+    },
+    {
+      "id": "zaobao",
+      "name": "联合早报",
+      "domain": "zaobao.com",
+      "column": "world",
+      "enabled": true
+    },
+    {
+      "id": "sputniknewscn",
+      "name": "卫星通讯社",
+      "domain": "sputniknews.cn",
+      "column": "world",
+      "enabled": true
+    },
+    {
+      "id": "hupu",
+      "name": "虎扑",
+      "domain": "hupu.com",
+      "column": "sports",
+      "enabled": true
+    },
+    {
+      "id": "dongqiudi",
+      "name": "懂球帝",
+      "domain": "dongqiudi.com",
+      "column": "sports",
+      "enabled": true
+    }
   ]
 }
