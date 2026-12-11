@@ -257,6 +257,38 @@ details.more li .pl{font-size:10.5px;color:var(--muted);margin-left:6px}
 .pcard li a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcard .nm{float:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 
+/* ---------- 海外源 · 站内可读 ---------- */
+.osrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(322px,1fr));gap:16px;align-items:start}
+.ogroup{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+ padding:13px 15px 8px;box-shadow:var(--sh-sm)}
+.ogroup h3{margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid var(--line);
+ font-family:var(--serif);font-size:15px;font-weight:400;letter-spacing:.02em}
+.ogroup h3 .nm{float:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.oitem{border-bottom:1px dotted var(--line);padding:0}
+.oitem:last-child{border-bottom:none}
+.oitem summary{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer;
+ font-size:12.5px;line-height:1.6;list-style:none}
+.oitem summary::-webkit-details-marker{display:none}
+.oitem summary:hover .ot{color:var(--accent)}
+.oitem summary::before{content:"›";flex:0 0 8px;color:var(--rule);font-size:14px;line-height:1}
+.oitem[open] summary::before{content:"⌄"}
+.ot{flex:1 1 auto;min-width:0}
+.om{flex:0 0 auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ob{padding:2px 0 10px 18px;font-size:12px;color:var(--ink-2)}
+.oab{margin:0 0 6px;line-height:1.8}
+.oen{margin:0 0 6px;font-size:11px;color:var(--muted);line-height:1.65}
+.oext{margin:0;font-size:11px;color:var(--muted)}
+.oext a{color:var(--accent);border-bottom:1px solid rgba(178,58,36,.3)}
+.oext .tag{margin-left:7px;padding:1px 5px;font-size:10px;color:var(--muted);
+ background:var(--tint);border-radius:3px;letter-spacing:.04em}
+.omore{border-top:1px solid var(--line);margin-top:2px}
+.omore > summary{padding:7px 0 9px 18px;cursor:pointer;font-size:11.5px;color:var(--muted);
+ list-style:none}
+.omore > summary::-webkit-details-marker{display:none}
+.omore > summary:hover{color:var(--accent)}
+.omore > summary::before{content:"+ ";color:var(--rule)}
+.omore[open] > summary::before{content:"− "}
+
 /* ---------- 页脚 / 空态 ---------- */
 .empty{padding:22px 0;color:var(--muted);font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:52px;

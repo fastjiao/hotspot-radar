@@ -22,6 +22,7 @@ from pathlib import Path
 
 import archive
 import events as ev
+import ext
 import hotspot as h
 import site_nav
 
@@ -100,6 +101,10 @@ def collect():
             print("  %-16s failed: %s" % (name[:16], str(e)[:90]))
         time.sleep(float(cfg.get("request_interval", 0.15)))
 
+    # 海外源（HN / Steam / Product Hunt / GitHub）在国内打不开，
+    # 趁采集跑在海外机器上把结构化内容抓下来存进当天数据。
+    ext.enrich(topics, log=print)
+
     doc["runs"] = doc.get("runs", 0) + 1
     doc["date"] = day
     doc["sources_ok"] = len(ok)
@@ -107,7 +112,6 @@ def collect():
     doc["fail_names"] = fail[:12]
     path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
                     encoding="utf-8")
-
     keep = int(cfg.get("retention_days", 45))
     cutoff = (now() - timedelta(days=keep)).strftime("%Y-%m-%d")
     for f in DATA.glob("20??-??-??.json"):
@@ -156,6 +160,8 @@ def merge_days(start):
                 m["last"] = t["last"]
             if t.get("url") and not m["url"]:
                 m["url"] = t["url"]
+            if t.get("ext") and not m.get("ext"):
+                m["ext"] = t["ext"]
     return merged, runs, day_rows, ok_max, fail_names
 
 
@@ -327,6 +333,56 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     if len(rest_events) > 20:
         P.append('<button class="more-btn" id="ev-more">展开更多事件</button>')
     P.append('</section>')
+
+    # ---------------- 海外源 · 站内可读 ----------------
+    # 这几个源国内直连打不开，采集时已经抓好内容存在数据里，点开就能读。
+    off = [(title, t) for title, t in merged.items() if t.get("ext")]
+    if off:
+        groups = {}
+        for title, t in off:
+            groups.setdefault(t["ext"].get("k") or "hn", []).append((title, t))
+        order = [k for k in ext.ORDER if groups.get(k)]
+        order += [k for k in groups if k not in ext.ORDER]
+
+        def oitem(title, t):
+            e = t["ext"]
+            head = e.get("zt") or e.get("zh") or title
+            out = ['<details class="oitem"><summary><span class="ot">%s</span>'
+                   '<span class="om">%s</span></summary><div class="ob">'
+                   % (esc(head), esc(e.get("meta") or ""))]
+            if e.get("abs"):
+                out.append('<p class="oab">%s</p>' % esc(e["abs"]))
+            if e.get("en") and e["en"] != head:
+                out.append('<p class="oen">原文：%s</p>' % esc(e["en"]))
+            if t.get("url"):
+                out.append('<p class="oext"><a href="%s" target="_blank" '
+                           'rel="noopener noreferrer">打开原文 ↗</a>'
+                           '<span class="tag">需代理</span></p>' % esc(t["url"]))
+            out.append('</details>')
+            return "".join(out)
+
+        P.append('<section id="offshore-sec">')
+        P.append('<div class="sec-head"><h2>海外源 · 站内可读'
+                 '<span class="en">Offshore</span></h2>'
+                 '<span class="hint">国内直连打不开的几个源，内容已在采集时抓好，'
+                 '点标题就地展开</span></div>')
+        P.append('<div class="osrc">')
+        for k in order:
+            rows_k = sorted(groups[k], key=lambda x: x[1]["best"])
+            P.append('<div class="ogroup" data-k="%s"><h3>%s'
+                     '<span class="nm">%d</span></h3>'
+                     % (esc(k), esc(ext.NAME.get(k, k)), len(rows_k)))
+            for title, t in rows_k[:8]:
+                P.append(oitem(title, t))
+            if len(rows_k) > 8:
+                P.append('<details class="omore"><summary>展开其余 %d 条</summary>'
+                         % (len(rows_k) - 8))
+                for title, t in rows_k[8:]:
+                    P.append(oitem(title, t))
+                P.append('</details>')
+            P.append('</div>')
+        P.append('</div>')
+        P.append('</section>')
 
     # ---------------- 全部条目 ----------------
     rows = sorted(merged.items(), key=lambda kv: (-kv[1]["count"], kv[1]["best"]))

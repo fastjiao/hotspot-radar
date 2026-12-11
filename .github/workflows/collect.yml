@@ -31,6 +31,10 @@ jobs:
           python-version: '3.12'
 
       - name: Collect hot lists
+        env:
+          # 海外源增强（ext.py）用 GitHub API 取仓库描述，带 token 才不吃
+          # 未认证的 60 次/小时限额
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python cloud.py collect
 
       - name: Commit data
