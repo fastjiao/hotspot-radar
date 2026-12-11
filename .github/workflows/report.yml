@@ -45,4 +45,14 @@ jobs:
             exit 0
           fi
           git commit -m "report: day $(date -u +%Y-%m-%d)"
-          git push origin HEAD:"${{ github.ref_name }}"
+          # 采集 workflow 可能在本任务 checkout 之后又推了新数据，
+          # 直接 push 会被拒（non-fast-forward）；先 rebase 再推，最多重试 3 次。
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+            if git push origin HEAD:"${{ github.ref_name }}"; then
+              exit 0
+            fi
+            sleep $((i * 4))
+          done
+          echo "push 仍失败" >&2
+          exit 1
