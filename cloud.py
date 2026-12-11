@@ -54,6 +54,21 @@ def link(title, url, cls=""):
     return label
 
 
+def _desc_html(t):
+    """条目底下那行补充说明。目前只有 GitHub 仓库有（采集时抓的 ext）。"""
+    e = t.get("ext") or {}
+    if e.get("k") != "gh":
+        return ""
+    parts = []
+    if e.get("abs"):
+        parts.append(esc(e["abs"]))
+    if e.get("meta"):
+        parts.append('<em>%s</em>' % esc(e["meta"]))
+    if not parts:
+        return ""
+    return '<span class="xd">%s</span>' % " · ".join(parts)
+
+
 # ---------------------------------------------------------------- 采集
 
 def collect():
@@ -267,17 +282,27 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
                  '<span class="n">%d</span></button>'
                  % (c, esc(ev.CAT_LABEL[c]), cat_count[c]))
     P.append('</div>')
-    P.append('<div class="field"><select id="plat"><option value="all">全部平台</option>')
+    # 平台多选：勾选=显示，不勾=隐藏，双击=只看该平台
+    P.append('<div class="field psel" id="psel">')
+    P.append('<button type="button" class="ptrig" id="ptr" aria-expanded="false" '
+             'aria-controls="ppanel">全部平台</button>')
+    P.append('<div class="ppanel" id="ppanel" hidden><div class="phead">'
+             '<span class="pt">按平台筛选</span>'
+             '<button type="button" class="plnk" id="pall">全选</button>'
+             '<button type="button" class="plnk" id="pnone">清空</button></div>'
+             '<div class="pbody">')
     for col, col_label in COLUMN_LABEL:
         ids = [p["id"] for p in plats_cfg if p.get("column") == col and used_pids.get(p["id"])]
         if not ids:
             continue
-        P.append('<optgroup label="%s">' % esc(col_label))
+        P.append('<div class="pcol"><div class="pch">%s</div>' % esc(col_label))
         for pid in ids:
-            P.append('<option value="%s">%s（%d）</option>'
-                     % (esc(pid), esc(pid2name[pid]), used_pids[pid]))
-        P.append('</optgroup>')
-    P.append('</select></div>')
+            P.append('<label class="pitem" data-pid="%s">'
+                     '<input type="checkbox" value="%s" checked>'
+                     '<span class="pname">%s</span><span class="pnum">%d</span></label>'
+                     % (esc(pid), esc(pid), esc(pid2name[pid]), used_pids[pid]))
+        P.append('</div>')
+    P.append('</div></div></div>')
     P.append('<div class="field"><select id="sort">'
              '<option value="hot">按热度</option>'
              '<option value="new">按最新</option>'
@@ -334,56 +359,6 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
         P.append('<button class="more-btn" id="ev-more">展开更多事件</button>')
     P.append('</section>')
 
-    # ---------------- 海外源 · 站内可读 ----------------
-    # 这几个源国内直连打不开，采集时已经抓好内容存在数据里，点开就能读。
-    off = [(title, t) for title, t in merged.items() if t.get("ext")]
-    if off:
-        groups = {}
-        for title, t in off:
-            groups.setdefault(t["ext"].get("k") or "hn", []).append((title, t))
-        order = [k for k in ext.ORDER if groups.get(k)]
-        order += [k for k in groups if k not in ext.ORDER]
-
-        def oitem(title, t):
-            e = t["ext"]
-            head = e.get("zt") or e.get("zh") or title
-            out = ['<details class="oitem"><summary><span class="ot">%s</span>'
-                   '<span class="om">%s</span></summary><div class="ob">'
-                   % (esc(head), esc(e.get("meta") or ""))]
-            if e.get("abs"):
-                out.append('<p class="oab">%s</p>' % esc(e["abs"]))
-            if e.get("en") and e["en"] != head:
-                out.append('<p class="oen">原文：%s</p>' % esc(e["en"]))
-            if t.get("url"):
-                out.append('<p class="oext"><a href="%s" target="_blank" '
-                           'rel="noopener noreferrer">打开原文 ↗</a>'
-                           '<span class="tag">需代理</span></p>' % esc(t["url"]))
-            out.append('</details>')
-            return "".join(out)
-
-        P.append('<section id="offshore-sec">')
-        P.append('<div class="sec-head"><h2>海外源 · 站内可读'
-                 '<span class="en">Offshore</span></h2>'
-                 '<span class="hint">国内直连打不开的几个源，内容已在采集时抓好，'
-                 '点标题就地展开</span></div>')
-        P.append('<div class="osrc">')
-        for k in order:
-            rows_k = sorted(groups[k], key=lambda x: x[1]["best"])
-            P.append('<div class="ogroup" data-k="%s"><h3>%s'
-                     '<span class="nm">%d</span></h3>'
-                     % (esc(k), esc(ext.NAME.get(k, k)), len(rows_k)))
-            for title, t in rows_k[:8]:
-                P.append(oitem(title, t))
-            if len(rows_k) > 8:
-                P.append('<details class="omore"><summary>展开其余 %d 条</summary>'
-                         % (len(rows_k) - 8))
-                for title, t in rows_k[8:]:
-                    P.append(oitem(title, t))
-                P.append('</details>')
-            P.append('</div>')
-        P.append('</div>')
-        P.append('</section>')
-
     # ---------------- 全部条目 ----------------
     rows = sorted(merged.items(), key=lambda kv: (-kv[1]["count"], kv[1]["best"]))
     P.append('<section id="stream-sec">')
@@ -396,8 +371,10 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
                  'data-best="%d" data-time="%s">'
                  % (cat, " ".join(t.get("pids") or []), t["count"], t["best"],
                     esc(t.get("last", ""))))
-        P.append('<div class="t"><span class="cat-dot"></span>%s</div>'
-                 % link(title, t.get("url", "")))
+        # GitHub 仓库的说明补在标题下面一行，省得逐条点开看
+        # （国内直连也常打不开，采集时已抓好存在 ext 里）。
+        P.append('<div class="t"><span class="cat-dot"></span>%s%s</div>'
+                 % (link(title, t.get("url", "")), _desc_html(t)))
         shown = t["platforms"][:2]
         extra = len(t["platforms"]) - len(shown)
         badges = "".join('<span class="badge">%s</span>' % esc(x) for x in shown)
@@ -424,11 +401,12 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
         P.append('<div class="pgrid">')
         for pid in ids:
             items = by_pid[pid][:5]
-            P.append('<div class="pcard"><h4>%s<span class="nm">%d</span></h4>'
+            P.append('<div class="pcard" data-pid="%s"><h4>%s<span class="nm">%d</span></h4>'
                      '<div class="col">%s</div><ol>'
-                     % (esc(pid2name[pid]), len(by_pid[pid]), esc(col_label)))
+                     % (esc(pid), esc(pid2name[pid]), len(by_pid[pid]), esc(col_label)))
             for best, title, url in items:
-                P.append('<li>%s</li>' % link(title, url))
+                P.append('<li>%s%s</li>'
+                         % (link(title, url), _desc_html(merged.get(title) or {})))
             P.append('</ol></div>')
         P.append('</div>')
     P.append('</section>')
@@ -451,14 +429,45 @@ _SCRIPT = """<script>
   var bar=document.getElementById('toolbar');
   if(bar){document.documentElement.style.setProperty('--bar-h',bar.offsetHeight+'px');}
 
-  var state={q:'',cat:'all',pid:'all',sort:'hot'};
+  var state={q:'',cat:'all',sort:'hot'};
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('#ppanel input[type=checkbox]'));
+  var NAMES={};
+  boxes.forEach(function(b){
+    var it=b.parentNode; var n=it.querySelector('.pname');
+    NAMES[b.value]=n?n.textContent:b.value;
+  });
+  // sel===null 表示“全选、不过滤”，比逐个判断快
+  var sel=null;
   var evList=Array.prototype.slice.call(document.querySelectorAll('#events .event'));
   var cards=Array.prototype.slice.call(document.querySelectorAll('#focus article'));
   var rows=Array.prototype.slice.call(document.querySelectorAll('#stream .row'));
+  var pcards=Array.prototype.slice.call(document.querySelectorAll('#plats-sec .pcard'));
   var evShown=20, stShown=60;
   var evMore=document.getElementById('ev-more');
   var stMore=document.getElementById('st-more');
   var countEl=document.getElementById('count');
+  var ptr=document.getElementById('ptr');
+  var ppanel=document.getElementById('ppanel');
+
+  function syncSel(){
+    var on=boxes.filter(function(b){return b.checked;});
+    sel=(on.length===boxes.length)?null:on.map(function(b){return b.value;});
+    if(ptr){
+      var txt;
+      if(sel===null){txt='全部平台';}
+      else if(sel.length===0){txt='未选平台';}
+      else if(sel.length===1){txt='只看 '+NAMES[sel[0]];}
+      else {txt=sel.length+' 个平台';}
+      ptr.firstChild.nodeValue=txt;
+      ptr.classList.toggle('on',sel!==null);
+    }
+  }
+  function pidHit(el){
+    if(sel===null) return true;
+    var pids=(el.getAttribute('data-pid')||'').split(' ');
+    for(var i=0;i<pids.length;i++){if(sel.indexOf(pids[i])>=0) return true;}
+    return false;
+  }
 
   function textOf(el){
     var d=el.getAttribute('data-text');
@@ -466,10 +475,7 @@ _SCRIPT = """<script>
   }
   function match(el){
     if(state.cat!=='all' && el.getAttribute('data-cat')!==state.cat) return false;
-    if(state.pid!=='all'){
-      var pids=(el.getAttribute('data-pid')||'').split(' ');
-      if(pids.indexOf(state.pid)<0) return false;
-    }
+    if(!pidHit(el)) return false;
     if(state.q && textOf(el).indexOf(state.q)<0) return false;
     return true;
   }
@@ -503,6 +509,15 @@ _SCRIPT = """<script>
       r.classList.toggle('hidden',stVisible>stShown);
     });
     if(stMore){stMore.classList.toggle('hidden',stVisible<=stShown);}
+    // 按平台浏览：没勾的源整卡收起来；某栏全收时连栏目标题一起收
+    pcards.forEach(function(c){c.classList.toggle('hidden',!pidHit(c));});
+    document.querySelectorAll('#plats-sec .pgrid').forEach(function(g){
+      var any=Array.prototype.some.call(g.querySelectorAll('.pcard'),function(c){
+        return !c.classList.contains('hidden');});
+      var lede=g.previousElementSibling;
+      if(lede&&lede.classList.contains('lede')){lede.classList.toggle('hidden',!any);}
+      g.classList.toggle('hidden',!any);
+    });
     if(countEl){countEl.innerHTML='事件 <b>'+evVisible+'</b> · 条目 <b>'+stVisible+'</b>';}
   }
   document.querySelectorAll('#cat-chips .chip').forEach(function(chip){
@@ -516,8 +531,56 @@ _SCRIPT = """<script>
   var q=document.getElementById('q');
   if(q){var t; q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){
     state.q=q.value.trim().toLowerCase(); evShown=20; stShown=60; apply();},140);});}
-  var pl=document.getElementById('plat');
-  if(pl){pl.addEventListener('change',function(){state.pid=pl.value; evShown=20; stShown=60; apply();});}
+
+  // ---- 平台复选框：勾选=显示、取消=隐藏、双击=只看该平台 ----
+  function reset(){evShown=20; stShown=60;}
+  boxes.forEach(function(b){
+    b.addEventListener('change',function(){syncSel(); reset(); apply();});
+    var it=b.parentNode;
+    it.addEventListener('dblclick',function(ev){
+      ev.preventDefault();
+      boxes.forEach(function(o){o.checked=(o===b);});
+      syncSel(); reset(); apply();
+    });
+  });
+  if(ptr&&ppanel){
+    function placePanel(){
+      ppanel.style.left='0';
+      var r=ptr.getBoundingClientRect(), w=ppanel.offsetWidth;
+      var maxRight=document.documentElement.clientWidth-12;
+      if(r.left+w>maxRight){
+        var l=r.right-w-r.left;
+        if(l<12-r.left){l=12-r.left;}
+        ppanel.style.left=l+'px';
+      }
+    }
+    ptr.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var open=!ppanel.hasAttribute('hidden');
+      if(open){ppanel.setAttribute('hidden','');}
+      else{ppanel.removeAttribute('hidden');placePanel();}
+      ptr.setAttribute('aria-expanded',open?'false':'true');
+    });
+    document.addEventListener('click',function(ev){
+      if(ppanel.hasAttribute('hidden')) return;
+      if(ppanel.contains(ev.target)||ptr.contains(ev.target)) return;
+      ppanel.setAttribute('hidden','');
+      ptr.setAttribute('aria-expanded','false');
+    });
+    document.addEventListener('keydown',function(ev){
+      if(ev.key==='Escape'&&!ppanel.hasAttribute('hidden')){
+        ppanel.setAttribute('hidden','');
+        ptr.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  var pall=document.getElementById('pall');
+  if(pall){pall.addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=true;}); syncSel(); reset(); apply();});}
+  var pnone=document.getElementById('pnone');
+  if(pnone){pnone.addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;}); syncSel(); reset(); apply();});}
+  syncSel();
   var so=document.getElementById('sort');
   if(so){so.addEventListener('change',function(){
     state.sort=so.value;
