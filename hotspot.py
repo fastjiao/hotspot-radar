@@ -170,7 +170,8 @@ a:hover{color:var(--accent)}
 .toolbar input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,58,36,.08)}
 .toolbar select{max-width:190px;padding:7px 9px;font:13px var(--sans);color:var(--ink);
  background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);outline:none}
-.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+ padding-bottom:2px;flex:1 1 160px;min-width:90px}
 .chips::-webkit-scrollbar{display:none}
 .chip{padding:5px 11px;font-size:12.5px;color:var(--ink-2);background:transparent;
  border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:.15s ease;white-space:nowrap}
