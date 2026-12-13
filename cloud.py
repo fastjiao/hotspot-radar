@@ -30,7 +30,10 @@ BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
 DOCS = BASE / "docs"
 BJ = timezone(timedelta(hours=8))
-DAYS = 1
+# 一天的归并条目低于这个数就算「没采到东西」：正常一轮 47 个源能出上千条，
+# 只有采集全挂或文件缺失才会掉到几十条。日报据此回退到上一个有数据的日子。
+MIN_TOPICS = 100
+MAX_LOOKBACK = 7
 
 # 平台栏目（newsnow 的 column），平台分类按此分组
 COLUMN_LABEL = (("china", "中国·社会"), ("tech", "科技"), ("finance", "财经"),
@@ -137,6 +140,14 @@ def collect():
         total, len(ok), len(fail), len(topics), doc["runs"],
         path.stat().st_size / 1024.0))
 
+    # 采集完直接重建当天页面：页面由「采集成功」驱动，而不是靠某一班定时
+    # 是否准点。调度丢批次时最多少几张快照，不会出现整天空白。
+    # 渲染失败不影响已落盘的数据，只记一条日志。
+    try:
+        build(day)
+    except Exception as e:
+        print("render after collect failed: %s" % str(e)[:200])
+
 
 def merge_days(start):
     merged, runs = {}, 0
@@ -201,7 +212,13 @@ def pick_focus(evs, n=6):
 
 def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     end = now()
-    issue = "%s 周%s" % (end.strftime("%Y-%m-%d"), "一二三四五六日"[end.weekday()])
+    # 日期标签跟着「数据所属的那一天」走，而不是生成时刻：调度延迟时页面会
+    # 落到昨天，标题若仍写今天就对不上了。
+    try:
+        day = datetime.strptime(start, "%Y-%m-%d")
+    except Exception:
+        day = end
+    issue = "%s 周%s" % (day.strftime("%Y-%m-%d"), "一二三四五六日"[day.weekday()])
     period = "%s 00:00 ~ 23:59" % start
     plats_cfg = [p for p in cfg["platforms"] if p.get("enabled", True)]
     pid2name = dict((p["id"], p["name"]) for p in plats_cfg)
@@ -254,7 +271,7 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     P.append('<header class="masthead">')
     P.append('<div><p class="kicker">DAILY PUBLIC ATTENTION DIGEST</p>')
     P.append('<h1>社会热点日报</h1></div>')
-    P.append('<div class="issue"><b>%s</b>统计周期 %s<br>每日 20:43 自动生成</div>'
+    P.append('<div class="issue"><b>%s</b>统计周期 %s<br>每轮采集后自动刷新</div>'
              % (esc(issue), esc(period)))
     P.append('</header>')
 
@@ -602,23 +619,57 @@ _SCRIPT = """<script>
 </script>"""
 
 
-def report():
+def day_topics(day):
+    p = DATA / (day + ".json")
+    if not p.exists():
+        return 0
+    try:
+        return len(json.loads(p.read_text(encoding="utf-8")).get("topics") or {})
+    except Exception:
+        return 0
+
+
+def pick_day():
+    """挑一个「值得出页面」的日子：优先今天，数据不够就往前找。
+
+    GitHub 的定时任务会漏批次、也会迟到，旧逻辑只认今天，一旦日报跑在
+    当天第一次采集之前，就会渲染出一张 0 条目的空白页且永不自动修复。
+    这里宁可展示昨天完整的日报，也不输出空白页。
+    """
+    today = now().date()
+    days = [(today - timedelta(days=i)).strftime("%Y-%m-%d")
+            for i in range(MAX_LOOKBACK)]
+    for d in days:
+        if day_topics(d) >= MIN_TOPICS:
+            return d
+    for d in days:                      # 实在都很薄，也比空白页强
+        if day_topics(d) > 0:
+            return d
+    return days[0]
+
+
+def build(day):
+    """按某一天的数据生成 index.html 与 day-YYYYMMDD.html。"""
     cfg = h.load_config()
     DATA.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
-    start = (now() - timedelta(days=DAYS - 1)).strftime("%Y-%m-%d")
-    merged, runs, _day_rows, ok_sources, fail_names = merge_days(start)
+    merged, runs, _day_rows, ok_sources, fail_names = merge_days(day)
     pid2col = dict((p["id"], p.get("column", ""))
                    for p in cfg["platforms"] if p.get("enabled", True))
     evs = ev.build_events(merged, pid2col)
-    stamp = now().strftime("%Y%m%d")
+    stamp = day.replace("-", "")
     day_file = "day-%s.html" % stamp
     archive.refresh(extra=[("daily", day_file, stamp)])
-    html = render(merged, evs, runs, start, ok_sources, fail_names, cfg)
+    html = render(merged, evs, runs, day, ok_sources, fail_names, cfg)
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     (DOCS / day_file).write_text(html, encoding="utf-8")
     print("report: %s / %d topics / %d events / %d runs / day-%s.html %.1f KB" % (
-        start, len(merged), len(evs), runs, stamp, len(html.encode("utf-8")) / 1024.0))
+        day, len(merged), len(evs), runs, stamp, len(html.encode("utf-8")) / 1024.0))
+    return day
+
+
+def report():
+    return build(pick_day())
 
 
 def main():
