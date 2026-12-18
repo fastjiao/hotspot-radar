@@ -1,11 +1,21 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-19",
  "version": 1,
  "items": {
   "t:2026年中职职教高考本科和专科第一批次志愿填报今日下午5点结束": {
    "t": "2026年中职职教高考本科和专科第一批次志愿填报今日下午5点结束",
    "d": "2026-12-12",
    "u": "https://www.jszs.com/n/477791.html"
+  },
+  "t:2026年江苏省成人高校招生本科录取阶段征求志愿填报通告": {
+   "t": "2026年江苏省成人高校招生本科录取阶段征求志愿填报通告",
+   "d": "2026-12-19",
+   "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-12-12/7537485285819420672.html"
+  },
+  "t:2026年江苏省成人高校招生高起本层次征求志愿投档分数线": {
+   "t": "2026年江苏省成人高校招生高起本层次征求志愿投档分数线",
+   "d": "2026-12-19",
+   "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785533783183360.html"
   },
   "t:2027英雄联盟全球先锋赛落地中国": {
    "t": "2027英雄联盟全球先锋赛落地中国",
@@ -21,6 +31,11 @@
    "t": "3千万字设定文档污染DS",
    "d": "2026-12-05",
    "u": ""
+  },
+  "t:51bodila101percentofastra63": {
+   "t": "51bodila/101-percent-of-astra-6.3",
+   "d": "2026-12-19",
+   "u": "https://github.com/51bodila/101-percent-of-astra-6.3"
   },
   "t:51bodilaalluncensoredai": {
    "t": "51bodila/all-uncensored-ai",
@@ -57,6 +72,11 @@
    "d": "2026-12-05",
    "u": "https://github.com/antfu/img-auto-parallax"
   },
+  "t:anthropicsrattle": {
+   "t": "anthropics/rattle",
+   "d": "2026-12-19",
+   "u": "https://github.com/anthropics/rattle"
+  },
   "t:apexcomputeanr": {
    "t": "apex-compute/ANR",
    "d": "2026-11-13",
@@ -66,6 +86,11 @@
    "t": "Avaneesh-Inamdar/Stream-Tube-Desktop",
    "d": "2026-11-28",
    "u": "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop"
+  },
+  "t:azakharyhumanoit": {
+   "t": "azakhary/humanoit",
+   "d": "2026-12-19",
+   "u": "https://github.com/azakhary/humanoit"
   },
   "t:bin哥夸chovy性转好看": {
    "t": "Bin哥夸Chovy性转好看",
@@ -116,6 +141,11 @@
    "t": "bookwjitchieni1986/blender-ai-mcp-addon",
    "d": "2026-11-21",
    "u": "https://github.com/bookwjitchieni1986/blender-ai-mcp-addon"
+  },
+  "t:cayden970207nb3pixelcharactercraft": {
+   "t": "cayden970207/nb3-pixel-character-craft",
+   "d": "2026-12-19",
+   "u": "https://github.com/cayden970207/nb3-pixel-character-craft"
   },
   "t:chovy八年首进决赛放话夺冠": {
    "t": "Chovy八年首进决赛放话夺冠",
@@ -237,6 +267,11 @@
    "d": "2026-11-13",
    "u": "https://github.com/jhaizhou-ops/S2Arm"
   },
+  "t:jonathanmullernomodem": {
+   "t": "jonathanmuller/NoModem",
+   "d": "2026-12-19",
+   "u": "https://github.com/jonathanmuller/NoModem"
+  },
   "t:joshpuckettallo": {
    "t": "joshpuckett/allo",
    "d": "2026-11-21",
@@ -277,6 +312,11 @@
    "d": "2026-12-05",
    "u": "https://github.com/luka0x12/Lyra"
   },
+  "t:lymvistadeskdive": {
+   "t": "lymvista/DeskDive",
+   "d": "2026-12-19",
+   "u": "https://github.com/lymvista/DeskDive"
+  },
   "t:marvisakvictory": {
    "t": "Marvisak/VIctory",
    "d": "2026-11-28",
@@ -306,6 +346,11 @@
    "t": "nexu-io/opengame",
    "d": "2026-11-28",
    "u": "https://github.com/nexu-io/opengame"
+  },
+  "t:nexuioopentv": {
+   "t": "nexu-io/opentv",
+   "d": "2026-12-19",
+   "u": "https://github.com/nexu-io/opentv"
   },
   "t:os6nospeaker": {
    "t": "os6/nospeaker",
@@ -337,6 +382,11 @@
    "d": "2026-12-12",
    "u": "https://github.com/RitOnchain/awesome-claude-trading"
   },
+  "t:saadkamalopensky": {
+   "t": "saadkamal/opensky",
+   "d": "2026-12-19",
+   "u": "https://github.com/saadkamal/opensky"
+  },
   "t:sai2fastzword": {
    "t": "sai2fast/zword",
    "d": "2026-12-12",
@@ -351,6 +401,11 @@
    "t": "siliconjungle/shapeshift-labs-ink-studio",
    "d": "2026-11-21",
    "u": "https://github.com/siliconjungle/shapeshift-labs-ink-studio"
+  },
+  "t:sirillmsirillm": {
+   "t": "SirilLM/siri-llm",
+   "d": "2026-12-19",
+   "u": "https://github.com/SirilLM/siri-llm"
   },
   "t:skuzaossvodka": {
    "t": "skuza-oss/vodka",
@@ -392,6 +447,11 @@
    "d": "2026-12-05",
    "u": ""
   },
+  "t:walidboulanouarfreefall": {
+   "t": "walidboulanouar/freefall",
+   "d": "2026-12-19",
+   "u": "https://github.com/walidboulanouar/freefall"
+  },
   "t:wangdev0ebti": {
    "t": "Wangdev0/ebti",
    "d": "2026-12-05",
@@ -411,6 +471,11 @@
    "t": "Xun前女友否认蹭热度",
    "d": "2026-11-28",
    "u": ""
+  },
+  "t:​2026年江苏省成人高校招生专升本层次征求志愿投档分数线": {
+   "t": "​2026年江苏省成人高校招生专升本层次征求志愿投档分数线",
+   "d": "2026-12-19",
+   "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785111865561088.html"
   },
   "t:丝之歌dlc真定档了": {
    "t": "丝之歌DLC真定档了",
@@ -447,6 +512,11 @@
    "d": "2026-11-13",
    "u": "https://edu.jschina.com.cn/scrollnews/202611/t20261112_s6af56482e4b0649c39c708f9.shtml"
   },
+  "t:以公开课为抓手赋能教师专业成长江苏联院沛县中专办学点商": {
+   "t": "以公开课为抓手 赋能教师专业成长——江苏联院沛县中专办学点商",
+   "d": "2026-12-19",
+   "u": "http://www.pxzj.com/xibujiaoyu452/1008.html"
+  },
   "t:伊朗不排除进入战时状态美方考虑对伊朗高层实施定点打击": {
    "t": "伊朗不排除进入战时状态，美方考虑对伊朗高层实施定点打击",
    "d": "2026-12-12",
@@ -471,6 +541,16 @@
    "t": "传承科学家精神 勇担交通强国使命 南京交通职业技术学院高中职思政课一体化建设联盟走进茅以升纪念馆开展主题研修活动",
    "d": "2026-11-13",
    "u": "https://edu.jschina.com.cn/jy/202606/t20260629_s6a42169be4b0b6e57b5a5210.shtml"
+  },
+  "t:俄美乌谈判陷入停滞欧洲央行加息预期升温": {
+   "t": "俄美乌谈判陷入停滞，欧洲央行加息预期升温",
+   "d": "2026-12-19",
+   "u": "https://www.fastbull.com/cn/news-detail/4388015_1"
+  },
+  "t:关于chatgpt的相关问题": {
+   "t": "关于Chat GPT 的相关问题",
+   "d": "2026-12-19",
+   "u": "https://www.chongbuluo.com/thread-25563-1-1.html"
   },
   "t:关于优化江苏省中等职业学校学生学业水平考试内容的问答": {
    "t": "关于优化江苏省中等职业学校学生学业水平考试内容的问答",
@@ -827,6 +907,11 @@
    "d": "2026-12-12",
    "u": "http://www.pxzj.com/jiaoxuekeyan/1005.html"
   },
+  "t:沛县中专与沛县第二中学联合开展融通部专业课教学研讨活动": {
+   "t": "沛县中专与沛县第二中学联合开展融通部 专业课教学研讨活动",
+   "d": "2026-12-19",
+   "u": "http://www.pxzj.com/jiaoxuekeyan/1007.html"
+  },
   "t:沛县中专召开2026中职学考暨2027职教高考报名工": {
    "t": "沛县中专召开 2026 中职学考暨 2027 职教高考报名工",
    "d": "2026-11-13",
@@ -952,6 +1037,11 @@
    "d": "2026-12-12",
    "u": "https://www.fastbull.com/cn/news-detail/4387855_1"
   },
+  "t:美股23小时交易12月7日启动北京时间表与夜盘规则": {
+   "t": "美股23小时交易12月7日启动：北京时间表与夜盘规则",
+   "d": "2026-12-19",
+   "u": "https://www.fastbull.com/cn/news-detail/4387992_1"
+  },
   "t:耘育冬垄添新绿躬身劳作正当时江苏联院沛县中专办学点商贸": {
    "t": "耘育冬垄添新绿 躬身劳作正当时——江苏联院沛县中专办学点商贸",
    "d": "2026-12-12",
@@ -961,6 +1051,11 @@
    "t": "职教高考| 2026年苏州百年职业学院中职职教高考填报指南",
    "d": "2026-12-12",
    "u": "https://www.jszs.com/n/477795.html"
+  },
+  "t:胡塞武装威胁袭击沙特地标美国对伊制裁力度进一步升级": {
+   "t": "胡塞武装威胁袭击沙特地标，美国对伊制裁力度进一步升级",
+   "d": "2026-12-19",
+   "u": "https://www.fastbull.com/cn/news-detail/4388034_1"
   },
   "t:胡塞武装袭击沙特目标欧洲能源供应紧张加剧": {
    "t": "胡塞武装袭击沙特目标，欧洲能源供应紧张加剧",
@@ -1021,6 +1116,11 @@
    "t": "《麦穗与羊》原稿传递",
    "d": "2026-11-21",
    "u": ""
+  },
+  "u:chongbuluo.com/thread-25563-1-1.html": {
+   "t": "关于Chat GPT 的相关问题",
+   "d": "2026-12-19",
+   "u": "https://www.chongbuluo.com/thread-25563-1-1.html"
   },
   "u:edu.jschina.com.cn/jy/202606/t20260626_s6a3e42d1e4b07fc6ee8bddaa.shtml": {
    "t": "乘风破浪启新程 中华中专举行2026届毕业典礼",
@@ -1137,6 +1237,26 @@
    "d": "2026-12-12",
    "u": "https://www.fastbull.com/cn/news-detail/4387967_1"
   },
+  "u:fastbull.com/cn/news-detail/4387992_1": {
+   "t": "美股23小时交易12月7日启动：北京时间表与夜盘规则",
+   "d": "2026-12-19",
+   "u": "https://www.fastbull.com/cn/news-detail/4387992_1"
+  },
+  "u:fastbull.com/cn/news-detail/4388015_1": {
+   "t": "俄美乌谈判陷入停滞，欧洲央行加息预期升温",
+   "d": "2026-12-19",
+   "u": "https://www.fastbull.com/cn/news-detail/4388015_1"
+  },
+  "u:fastbull.com/cn/news-detail/4388034_1": {
+   "t": "胡塞武装威胁袭击沙特地标，美国对伊制裁力度进一步升级",
+   "d": "2026-12-19",
+   "u": "https://www.fastbull.com/cn/news-detail/4388034_1"
+  },
+  "u:github.com/51bodila/101-percent-of-astra-6.3": {
+   "t": "51bodila/101-percent-of-astra-6.3",
+   "d": "2026-12-19",
+   "u": "https://github.com/51bodila/101-percent-of-astra-6.3"
+  },
   "u:github.com/51bodila/all-uncensored-ai": {
    "t": "51bodila/all-uncensored-ai",
    "d": "2026-12-12",
@@ -1167,6 +1287,11 @@
    "d": "2026-12-05",
    "u": "https://github.com/antfu/img-auto-parallax"
   },
+  "u:github.com/anthropics/rattle": {
+   "t": "anthropics/rattle",
+   "d": "2026-12-19",
+   "u": "https://github.com/anthropics/rattle"
+  },
   "u:github.com/apex-compute/anr": {
    "t": "apex-compute/ANR",
    "d": "2026-11-13",
@@ -1177,10 +1302,20 @@
    "d": "2026-11-28",
    "u": "https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop"
   },
+  "u:github.com/azakhary/humanoit": {
+   "t": "azakhary/humanoit",
+   "d": "2026-12-19",
+   "u": "https://github.com/azakhary/humanoit"
+  },
   "u:github.com/bookwjitchieni1986/blender-ai-mcp-addon": {
    "t": "bookwjitchieni1986/blender-ai-mcp-addon",
    "d": "2026-11-21",
    "u": "https://github.com/bookwjitchieni1986/blender-ai-mcp-addon"
+  },
+  "u:github.com/cayden970207/nb3-pixel-character-craft": {
+   "t": "cayden970207/nb3-pixel-character-craft",
+   "d": "2026-12-19",
+   "u": "https://github.com/cayden970207/nb3-pixel-character-craft"
   },
   "u:github.com/chuanqisun/spaceship": {
    "t": "chuanqisun/spaceship",
@@ -1257,6 +1392,11 @@
    "d": "2026-11-13",
    "u": "https://github.com/jhaizhou-ops/S2Arm"
   },
+  "u:github.com/jonathanmuller/nomodem": {
+   "t": "jonathanmuller/NoModem",
+   "d": "2026-12-19",
+   "u": "https://github.com/jonathanmuller/NoModem"
+  },
   "u:github.com/joshpuckett/allo": {
    "t": "joshpuckett/allo",
    "d": "2026-11-21",
@@ -1282,6 +1422,11 @@
    "d": "2026-12-05",
    "u": "https://github.com/luka0x12/Lyra"
   },
+  "u:github.com/lymvista/deskdive": {
+   "t": "lymvista/DeskDive",
+   "d": "2026-12-19",
+   "u": "https://github.com/lymvista/DeskDive"
+  },
   "u:github.com/marvisak/victory": {
    "t": "Marvisak/VIctory",
    "d": "2026-11-28",
@@ -1306,6 +1451,11 @@
    "t": "nexu-io/opengame",
    "d": "2026-11-28",
    "u": "https://github.com/nexu-io/opengame"
+  },
+  "u:github.com/nexu-io/opentv": {
+   "t": "nexu-io/opentv",
+   "d": "2026-12-19",
+   "u": "https://github.com/nexu-io/opentv"
   },
   "u:github.com/os6/nospeaker": {
    "t": "os6/nospeaker",
@@ -1337,6 +1487,11 @@
    "d": "2026-12-12",
    "u": "https://github.com/RitOnchain/awesome-claude-trading"
   },
+  "u:github.com/saadkamal/opensky": {
+   "t": "saadkamal/opensky",
+   "d": "2026-12-19",
+   "u": "https://github.com/saadkamal/opensky"
+  },
   "u:github.com/sai2fast/zword": {
    "t": "sai2fast/zword",
    "d": "2026-12-12",
@@ -1351,6 +1506,11 @@
    "t": "siliconjungle/shapeshift-labs-ink-studio",
    "d": "2026-11-21",
    "u": "https://github.com/siliconjungle/shapeshift-labs-ink-studio"
+  },
+  "u:github.com/sirillm/siri-llm": {
+   "t": "SirilLM/siri-llm",
+   "d": "2026-12-19",
+   "u": "https://github.com/SirilLM/siri-llm"
   },
   "u:github.com/skuza-oss/vodka": {
    "t": "skuza-oss/vodka",
@@ -1381,6 +1541,11 @@
    "t": "trustno1-coder/VIctory-NVIDIA",
    "d": "2026-11-28",
    "u": "https://github.com/trustno1-coder/VIctory-NVIDIA"
+  },
+  "u:github.com/walidboulanouar/freefall": {
+   "t": "walidboulanouar/freefall",
+   "d": "2026-12-19",
+   "u": "https://github.com/walidboulanouar/freefall"
   },
   "u:github.com/wangdev0/ebti": {
    "t": "Wangdev0/ebti",
@@ -1476,6 +1641,21 @@
    "t": "江苏省2027年1月高等教育自学考试网上报名通告",
    "d": "2026-11-28",
    "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-11-24/7530821752083976192.html"
+  },
+  "u:jseea.cn/webfile/index/index_zkxx/2026-12-12/7537485285819420672.html": {
+   "t": "2026年江苏省成人高校招生本科录取阶段征求志愿填报通告",
+   "d": "2026-12-19",
+   "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-12-12/7537485285819420672.html"
+  },
+  "u:jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785111865561088.html": {
+   "t": "​2026年江苏省成人高校招生专升本层次征求志愿投档分数线",
+   "d": "2026-12-19",
+   "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785111865561088.html"
+  },
+  "u:jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785533783183360.html": {
+   "t": "2026年江苏省成人高校招生高起本层次征求志愿投档分数线",
+   "d": "2026-12-19",
+   "u": "https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785533783183360.html"
   },
   "u:jseea.cn/webfile/index/index_zkyw/2026-10-20/7518252957662449664.html": {
    "t": "江苏省部署2027年普通高考和普通高中学业水平考试报名工作",
@@ -1587,6 +1767,11 @@
    "d": "2026-12-12",
    "u": "http://www.pxzj.com/jiaoxuekeyan/1005.html"
   },
+  "u:pxzj.com/jiaoxuekeyan/1007.html": {
+   "t": "沛县中专与沛县第二中学联合开展融通部 专业课教学研讨活动",
+   "d": "2026-12-19",
+   "u": "http://www.pxzj.com/jiaoxuekeyan/1007.html"
+  },
   "u:pxzj.com/jiaoxuekeyan/908.html": {
    "t": "喜报——江苏联合职业技术学院沛县中专办学点在省级课程思政及人",
    "d": "2026-11-13",
@@ -1606,6 +1791,11 @@
    "t": "耘育冬垄添新绿 躬身劳作正当时——江苏联院沛县中专办学点商贸",
    "d": "2026-12-12",
    "u": "http://www.pxzj.com/xibujiaoyu452/1006.html"
+  },
+  "u:pxzj.com/xibujiaoyu452/1008.html": {
+   "t": "以公开课为抓手 赋能教师专业成长——江苏联院沛县中专办学点商",
+   "d": "2026-12-19",
+   "u": "http://www.pxzj.com/xibujiaoyu452/1008.html"
   },
   "u:pxzj.com/xibujiaoyu452/987.html": {
    "t": "法治护航新学期——江苏联院沛县中专办学点机电工程系师生共赴“",
@@ -1812,6 +2002,41 @@
    "d": "2026-12-12",
    "u": "https://tv.cctv.com/lm/xwlb/day/20261211.shtml"
   },
+  "u:tv.cctv.com/lm/xwlb/day/20261212.shtml": {
+   "t": "2026-12-12",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261212.shtml"
+  },
+  "u:tv.cctv.com/lm/xwlb/day/20261213.shtml": {
+   "t": "2026-12-13",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261213.shtml"
+  },
+  "u:tv.cctv.com/lm/xwlb/day/20261214.shtml": {
+   "t": "2026-12-14",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261214.shtml"
+  },
+  "u:tv.cctv.com/lm/xwlb/day/20261215.shtml": {
+   "t": "2026-12-15",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261215.shtml"
+  },
+  "u:tv.cctv.com/lm/xwlb/day/20261216.shtml": {
+   "t": "2026-12-16",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261216.shtml"
+  },
+  "u:tv.cctv.com/lm/xwlb/day/20261217.shtml": {
+   "t": "2026-12-17",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261217.shtml"
+  },
+  "u:tv.cctv.com/lm/xwlb/day/20261218.shtml": {
+   "t": "2026-12-18",
+   "d": "2026-12-19",
+   "u": "https://tv.cctv.com/lm/xwlb/day/20261218.shtml"
+  },
   "u:v.qq.com/x/cover/mzc002001plkc0p.html": {
    "t": "古乐风华录",
    "d": "2026-12-12",
@@ -1821,6 +2046,11 @@
    "t": "尚公主",
    "d": "2026-12-12",
    "u": "https://v.qq.com/x/cover/mzc002001w361jz.html"
+  },
+  "u:v.qq.com/x/cover/mzc0020020cyvqh.html": {
+   "t": "雪中悍刀行",
+   "d": "2026-12-19",
+   "u": "https://v.qq.com/x/cover/mzc0020020cyvqh.html"
   },
   "u:v.qq.com/x/cover/mzc002006266llu.html": {
    "t": "多喜一家人",
