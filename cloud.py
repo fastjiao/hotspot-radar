@@ -479,6 +479,29 @@ _SCRIPT = """<script>
       ptr.classList.toggle('on',sel!==null);
     }
   }
+  // ---- 平台勾选记在浏览器 localStorage：下次打开沿用上次的勾选 ----
+  // 全选不存（视为默认，以后新增的平台自动算勾选）；部分勾选存所选 pid 数组；全不选存 []
+  var LS_KEY='hr_platforms';
+  function saveSel(){
+    try{
+      if(sel===null){localStorage.removeItem(LS_KEY);}
+      else{localStorage.setItem(LS_KEY,JSON.stringify(sel));}
+    }catch(e){}
+  }
+  function loadSel(){
+    var raw=null;
+    try{raw=localStorage.getItem(LS_KEY);}catch(e){return;}
+    if(!raw) return;
+    var saved=null;
+    try{saved=JSON.parse(raw);}catch(e){return;}
+    if(!Array.isArray(saved)) return;
+    var hit=[];
+    saved.forEach(function(v){
+      for(var i=0;i<boxes.length;i++){if(boxes[i].value===v){hit.push(v);break;}}
+    });
+    if(saved.length && !hit.length) return; // 记住的平台今天一个都没出现 → 按默认全选
+    boxes.forEach(function(b){b.checked=hit.indexOf(b.value)>=0;});
+  }
   function pidHit(el){
     if(sel===null) return true;
     var pids=(el.getAttribute('data-pid')||'').split(' ');
@@ -552,12 +575,12 @@ _SCRIPT = """<script>
   // ---- 平台复选框：勾选=显示、取消=隐藏、双击=只看该平台 ----
   function reset(){evShown=20; stShown=60;}
   boxes.forEach(function(b){
-    b.addEventListener('change',function(){syncSel(); reset(); apply();});
+    b.addEventListener('change',function(){syncSel(); saveSel(); reset(); apply();});
     var it=b.parentNode;
     it.addEventListener('dblclick',function(ev){
       ev.preventDefault();
       boxes.forEach(function(o){o.checked=(o===b);});
-      syncSel(); reset(); apply();
+      syncSel(); saveSel(); reset(); apply();
     });
   });
   if(ptr&&ppanel){
@@ -593,10 +616,11 @@ _SCRIPT = """<script>
   }
   var pall=document.getElementById('pall');
   if(pall){pall.addEventListener('click',function(){
-    boxes.forEach(function(b){b.checked=true;}); syncSel(); reset(); apply();});}
+    boxes.forEach(function(b){b.checked=true;}); syncSel(); saveSel(); reset(); apply();});}
   var pnone=document.getElementById('pnone');
   if(pnone){pnone.addEventListener('click',function(){
-    boxes.forEach(function(b){b.checked=false;}); syncSel(); reset(); apply();});}
+    boxes.forEach(function(b){b.checked=false;}); syncSel(); saveSel(); reset(); apply();});}
+  loadSel();
   syncSel();
   var so=document.getElementById('sort');
   if(so){so.addEventListener('change',function(){
