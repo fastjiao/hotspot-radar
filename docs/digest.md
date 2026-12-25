@@ -1,20 +1,18 @@
-# 热点信息差 · 2026-12-19
+# 热点信息差 · 2026-12-26
 
-> 周期 2026-12-12 — 2026-12-19 ｜ 采集状态：站点 3/6 可用
+> 周期 2026-12-19 — 2026-12-26 ｜ 采集状态：站点 3/6 可用
 
 ## 本周时间节点提醒
 
-- [2026年江苏省成人高校招生高起本层次征求志愿投档分数线](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785533783183360.html) ｜ 适用于：2026年6月毕业的中职生（26届，预计）
-- [​2026年江苏省成人高校招生专升本层次征求志愿投档分数线](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785111865561088.html) ｜ 适用于：2026年6月毕业的中职生（26届，预计）
-- [2026年江苏省成人高校招生本科录取阶段征求志愿填报通告](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-12/7537485285819420672.html) ｜ 适用于：2026年6月毕业的中职生（26届，预计）
+- [2026年江苏省成人高校招生专科录取阶段征求志愿填报通告](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-24/7541691396395110400.html) ｜ 适用于：2026年6月毕业的中职生（26届，预计）
+- [我省2026年中等职业学校学生学业水平考试成绩即将发布](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-24/7541679751182684160.html) ｜ 适用于：2026年6月毕业的中职生（26届，预计）
 
 ## 一、中职 · 职教高考信息
 
 ### [江苏省教育考试院](https://www.jseea.cn/)
 
-- [2026年江苏省成人高校招生高起本层次征求志愿投档分数线](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785533783183360.html) ｜ 2026-12-16 ｜ 适用于：2026年6月毕业的中职生（26届，预计）
-- [​2026年江苏省成人高校招生专升本层次征求志愿投档分数线](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-16/7538785111865561088.html) ｜ 2026-12-16 ｜ 适用于：2026年6月毕业的中职生（26届，预计）
-- [2026年江苏省成人高校招生本科录取阶段征求志愿填报通告](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-12/7537485285819420672.html) ｜ 2026-12-12 ｜ 适用于：2026年6月毕业的中职生（26届，预计）
+- [2026年江苏省成人高校招生专科录取阶段征求志愿填报通告](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-24/7541691396395110400.html) ｜ 2026-12-24 ｜ 适用于：2026年6月毕业的中职生（26届，预计）
+- [我省2026年中等职业学校学生学业水平考试成绩即将发布](https://www.jseea.cn/webfile/index/index_zkxx/2026-12-24/7541679751182684160.html) ｜ 2026-12-24 ｜ 适用于：2026年6月毕业的中职生（26届，预计）
 
 <details><summary>往期已发布 9 条（已折叠）</summary>
 
@@ -26,7 +24,7 @@
 - [学业水平考试](https://www.jseea.cn/webfile/examination/seniorhighschoollevel/) ｜ 首次 2026-11-13
 - [江苏省2026年中等职业学校学生学业水平考试专业基本技能考试顺利结束](https://mp.weixin.qq.com/s/zRsa887vXdgzqV8APzQulw) ｜ 首次 2026-12-05
 - [我省2026年中等职业学校学生学业水平考试顺利开考](https://mp.weixin.qq.com/s/nKPGWb04I0TTwW45RG-Z1A) ｜ 首次 2026-11-13
-- [江苏省第22届高等教育自学考试毕业生专场招聘会在宁顺利举行](https://mp.weixin.qq.com/s/NDedGhkvurYmACbeFMGpvw) ｜ 首次 2026-11-13
+- [关于做好全省2027年高等教育自学考试社会助学组织登记备案工作的通知](https://www.jseea.cn/webfile/index/index_zcwj/2026-11-16/7527985735631114240.html) ｜ 首次 2026-12-12
 
 </details>
 
@@ -36,9 +34,9 @@
 
 ### [中国江苏网教育频道](https://edu.jschina.com.cn/)
 
-本期无新增（往期已发布 12 条，已折叠在下方）。
+本期无新增（往期已发布 11 条，已折叠在下方）。
 
-<details><summary>往期已发布 12 条（已折叠）</summary>
+<details><summary>往期已发布 11 条（已折叠）</summary>
 
 - [“弘扬教育家精神，讲述五年制高职育人故事”现场分享暨江苏联合职业技术学院名师共享工程启动](https://edu.jschina.com.cn/jy/202611/t20261113_s6af6ec25e4b05bfe6eb68a73.shtml) ｜ 首次 2026-11-13
 - [直通好高职 | 江苏经贸职业技术学院今年计划招生2180人，招生结构实现“一降三增长”](https://edu.jschina.com.cn/jy/202607/t20260725_s6a64552ae4b04c44976a6e07.shtml) ｜ 首次 2026-11-13
@@ -51,25 +49,24 @@
 - [直通好高职|江苏海事职业技术学院：海洋船舶行业人才需求旺 已开设多个“订单班”](https://edu.jschina.com.cn/jy/202607/t20260725_s6a6446f6e4b03d9ce7971837.shtml) ｜ 首次 2026-11-13
 - [轨道类高职高专院校思政课骨干教师集中充电，这场量身定制培训亮点十足](https://edu.jschina.com.cn/jy/202607/t20260720_s6a5d81d3e4b03d9ce7970ec6.shtml) ｜ 首次 2026-11-13
 - [传承科学家精神 勇担交通强国使命 南京交通职业技术学院高中职思政课一体化建设联盟走进茅以升纪念馆开展主题研修活动](https://edu.jschina.com.cn/jy/202606/t20260629_s6a42169be4b0b6e57b5a5210.shtml) ｜ 首次 2026-11-13
-- [乘风破浪启新程 中华中专举行2026届毕业典礼](https://edu.jschina.com.cn/jy/202606/t20260626_s6a3e42d1e4b07fc6ee8bddaa.shtml) ｜ 首次 2026-12-12
 
 </details>
 
 ### [江苏省沛县中等专业学校](http://www.pxzj.com/)
 
-- [沛县中专与沛县第二中学联合开展融通部 专业课教学研讨活动](http://www.pxzj.com/jiaoxuekeyan/1007.html) ｜ 日期未标注 ｜ 适用于：各届备考参考（以官方原文为准）
-- [以公开课为抓手 赋能教师专业成长——江苏联院沛县中专办学点商](http://www.pxzj.com/xibujiaoyu452/1008.html) ｜ 日期未标注 ｜ 适用于：各届备考参考（以官方原文为准）
+- [筑牢安全防线 守护平安校园——江苏联合职业技术学院沛县中专办](http://www.pxzj.com/xibujiaoyu452/1009.html) ｜ 日期未标注 ｜ 适用于：各届备考参考（以官方原文为准）
 
-<details><summary>往期已发布 8 条（已折叠）</summary>
+<details><summary>往期已发布 9 条（已折叠）</summary>
 
 - [沛县中专召开 2026 中职学考暨 2027 职教高考报名工](http://www.pxzj.com/jiaoxuekeyan/978.html) ｜ 首次 2026-11-13
 - [赓续长征红色血脉 勇担高职青春使命——沛县中专办学点开展“传](http://www.pxzj.com/deyuzhichuang/999.html) ｜ 首次 2026-11-21
 - [传唱红色经典 讴歌奋进时代 ——江苏联合职业技术学院沛县中专](http://www.pxzj.com/xinwengonggao/759.html) ｜ 首次 2026-11-13
 - [德法兼修，匠心筑梦——沛县中专举行“法润青春，德铸匠心”法制](http://www.pxzj.com/deyuzhichuang/925.html) ｜ 首次 2026-11-13
+- [沛县中专与沛县第二中学联合开展融通部 专业课教学研讨活动](http://www.pxzj.com/jiaoxuekeyan/1007.html) ｜ 首次 2026-12-19
 - [沛县中专与歌风中学联合开展融通部 专业课教学研讨活动](http://www.pxzj.com/jiaoxuekeyan/1005.html) ｜ 首次 2026-12-12
+- [以公开课为抓手 赋能教师专业成长——江苏联院沛县中专办学点商](http://www.pxzj.com/xibujiaoyu452/1008.html) ｜ 首次 2026-12-19
 - [耘育冬垄添新绿 躬身劳作正当时——江苏联院沛县中专办学点商贸](http://www.pxzj.com/xibujiaoyu452/1006.html) ｜ 首次 2026-12-12
 - [德技并修 勇担正义——江苏联院沛县中专办学点商贸信息系 举](http://www.pxzj.com/xibujiaoyu452/1003.html) ｜ 首次 2026-12-05
-- [赛场燃激情 拼搏展风采--江苏联合职业技术学院沛县中专办学点](http://www.pxzj.com/xibujiaoyu452/998.html) ｜ 首次 2026-11-13
 
 </details>
 
@@ -83,162 +80,154 @@
 
 ## 二、新闻联播（本周逐日）
 
-### [2026-12-12](https://tv.cctv.com/lm/xwlb/day/20261212.shtml)
+### [2026-12-19](https://tv.cctv.com/lm/xwlb/day/20261219.shtml)
 
-- 凝心聚力 真抓实干 不断续写“两大奇迹”新篇章——中央经济工作会议精神引发热烈反响
-- 人民日报评论员文章：着力推动经济转型发展——论学习贯彻中央经济工作会议精神
-- 多项举措推动经济持续向新向优向好
-- 【学习贯彻五中全会精神在基层】北京西城：党建引领 靠前服务 助力经济高质量发展 广东广州：回应群众关切 努力提升医疗服务质量
-- 各地重大工程扎实推进
-- 我国北斗产业应用规模持续拓展
-- 医保惠民举措叠加发力 持续减轻百姓医药负担
-- 【活力中国调研行】因地制宜 拓展文旅新空间
+- 不断推动农业农村现代化迈出坚实步伐——习近平总书记对做好“三农”工作作出的重要指示引发热烈反响
+- 李强主持召开国务院常务会议
+- 赵乐际对印度尼西亚进行正式友好访问
+- 7400多万亩高标准农田建设任务加快推进
+- 住房消费政策“组合拳”持续发力
+- 【党旗在基层一线高高飘扬】风雪大别山 守护万家暖
 - 国内联播快讯
-- 为世界经济增长和全球发展繁荣注入新动力——国际社会期待习近平主席出席二十国集团领导人第二十一次峰会
-- 多国人士表示中国经济稳步前行 为国际社会带来广阔合作前景
+- 日本民众集会反对政府修订“安保三文件”
+- 韩国召见日方外交人员 抗议日本新版安保文件不当主张
 - 国际联播快讯
 
-### [2026-12-13](https://tv.cctv.com/lm/xwlb/day/20261213.shtml)
+### [2026-12-20](https://tv.cctv.com/lm/xwlb/day/20261220.shtml)
 
-- 习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会
-- 【新思想引领新征程】笃行多边主义 建设共同发展的公正世界
-- 把握主动 实干担当 奋力开创高质量发展新局面——中央经济工作会议精神引发热烈反响
-- 人民日报评论员文章：更好统筹发展和安全——论学习贯彻中央经济工作会议精神
-- 中共中央、国务院在南京举行2026年南京大屠杀死难者国家公祭仪式
-- 各地举行国家公祭日悼念活动
-- 设施农业助力冬季农产品稳产保供
-- 第十六届中国航展今天闭幕
-- 我国多地低温雨雪冰冻天气持续
+- 【新思想引领新征程】高标准建设海南自由贸易港 加快推进高水平开放
+- 《尺牍情深——习近平书信里的故事》即将播出
+- 让人民群众切实感受到公平正义就在身边
+- “强国复兴有我”群众性主题宣传教育活动在各地火热开展
+- 新质生产力等重点领域投资较快增长
+- 我国商业航天海上发射协同能力不断增强
+- 【一线调研】26把锁的“破”与“立”
+- 澳门举行活动庆祝回归祖国27周年
 - 国内联播快讯
-- 促进共同发展 完善全球治理——国际人士期待习近平主席出席二十国集团领导人第二十一次峰会
-- 日本民众举行集会 呼吁高市政权反省侵略历史
+- 日本民众集会反对政府借新版“安保三文件”扩军备武
 - 国际联播快讯
 
-### [2026-12-14](https://tv.cctv.com/lm/xwlb/day/20261214.shtml)
+### [2026-12-21](https://tv.cctv.com/lm/xwlb/day/20261221.shtml)
 
-- 习近平对甘肃白银市会宁县5.8级地震作出重要指示强调 全力做好人员搜救、伤员救治等工作 最大限度减少人员伤亡 确保群众温暖过冬 李强作出批示
-- 习近平抵达迈阿密出席二十国集团领导人第二十一次峰会
-- 习近平会见德国总理
-- 习近平会见欧洲理事会主席、欧盟委员会主席
-- 习近平致电祝贺巴罗当选连任冈比亚总统
-- 习近平同塞浦路斯总统就中塞建交55周年互致贺电
-- 刘国中赶赴甘肃、宁夏指导抗震救灾工作
-- 会宁5.8级地震抢险救援工作加紧进行
-- 中央组织部从代中央管理党费中划拨7000万元 用于支持甘肃、宁夏2省区抗震救灾工作
-- 李干杰受中共中央委托向党外人士通报中央经济工作会议精神
-- 人民日报评论员文章：推进百年变局下高水平对外开放——论学习贯彻中央经济工作会议精神
-- 共建“一带一路”国家能源合作成果丰硕
-- 我国加速推进人工智能赋能科学研究
-- 2027年1月1日起我国对消费税部分品目征收环节进行调整
+- 习近平听取李家超述职报告
+- 习近平听取岑浩辉述职报告
+- 赵乐际主持召开十四届全国人大常委会第七十七次委员长会议 决定十四届全国人大常委会第二十六次会议12月28日至31日在京举行
+- 【学习贯彻党的二十届五中全会精神】面向基层宣讲 推动全会精神见行见效
+- 我国加快推进灌区现代化建设与改造
+- 我国将深入实施“三北”工程集中攻坚行动
+- 海军辽宁舰编队完成远海实战化训练
+- 一批新装备投入中国第43次南极考察任务
+- 我国加快完善生育支持政策体系 全面保障群众生育需求
+- 应对雨雪冰冻天气 各地多举措保“菜篮子”供给
+- 十四届全国人大财政经济委员会原副主任委员易炼红严重违纪违法被开除党籍和公职
 - 国内联播快讯
-- 巴称以军空袭加沙致9人死亡 八国外长谴责以军空袭
+- 乌称袭击克里米亚大桥 俄拘捕涉克里米亚破坏活动人员
 - 国际联播快讯
 
-### [2026-12-15](https://tv.cctv.com/lm/xwlb/day/20261215.shtml)
+### [2026-12-22](https://tv.cctv.com/lm/xwlb/day/20261222.shtml)
 
-- 习近平出席二十国集团领导人第二十一次峰会并发表重要讲话
-- 习近平会见法国总统
-- 习近平会见英国首相
-- 李强签署国务院令 公布《生产安全事故隐患排查治理条例》
-- 赵乐际对阿尔及利亚进行正式友好访问
-- 民主党派、无党派人士“四新”、“三好”评选表彰大会在京召开 王沪宁出席并讲话
-- 学习贯彻党的二十届五中全会精神中央宣讲团在香港宣讲
-- 人民日报评论员文章：加强民生保障，促进共同富裕——论学习贯彻中央经济工作会议精神
-- 11月份国民经济运行总体平稳 向新向优态势明显
-- 会宁5.8级地震抗震救灾工作有序推进
-- 台盟十一届五中全会在京召开
+- 中共中央政治局常务委员会召开会议 研究部署甘肃会宁抗震救灾工作 中共中央总书记习近平主持会议
+- 王沪宁对越南进行正式友好访问
+- 今年以来我国交通固定资产投资保持高位
+- 多项政策举措鼓励民营企业参与国家重大项目建设
+- “万里同归——新时代文物追索返还成果展”在北京开幕
+- 各地冬季农业生产有序推进
+- 【铸牢共同体 中华一家亲】新疆：同心协力 共筑未来
+- 退役军人事务部 中央军委政治工作部 全国双拥办联合下发通知要求做好新年春节期间拥军优属 拥政爱民工作
+- 中国致公党十六届五中全会在京开幕
+- 湖南长沙浏阳市华盛烟花制造燃放有限公司“5·4”特别重大爆炸事故调查报告公布
 - 国内联播快讯
-- 推动互利合作 促进全球增长——国际人士高度评价习近平主席在二十国集团领导人第二十一次峰会上的重要讲话
+- 伊朗称对科威特境内美军基地发动导弹打击
+- 国际联播快讯
+- 二十四节气·冬至
+
+### [2026-12-23](https://tv.cctv.com/lm/xwlb/day/20261223.shtml)
+
+- 习近平对全国老干部工作作出重要指示强调 强化政治引领管理监督激励关怀 努力让广大老干部生活幸福老有所为 蔡奇出席全国老干部工作先进集体和先进个人表彰大会并讲话
+- 央视快评：努力让广大老干部生活幸福老有所为
+- 【新思想引领新征程】城市更新 让生活更美好
+- 李强将出席澜沧江—湄公河合作第五次领导人会议
+- 王沪宁对柬埔寨进行正式友好访问
+- 2026年全国杰出专业技术人才和中华技能大奖表彰会在京举行 蔡奇分别会见受表彰代表和第48届世界技能大赛中国代表团成员
+- 【学习贯彻党的二十届五中全会精神】深入基层宣讲 推动全会精神落地落实
+- 国务院新闻办举行“同圆飞天梦、携手叩苍穹”中外记者见面会
+- 今年以来消费品以旧换新政策惠及超3亿人次
+- 我国将开展数据赋能服务业扩能提质行动
+- 重庆市委原副书记、市政府原市长胡衡华严重违纪违法被开除党籍和公职
+- 国内联播快讯
+- 美总统会见以新总理 美称暂无对伊朗军事计划
 - 国际联播快讯
 
-### [2026-12-16](https://tv.cctv.com/lm/xwlb/day/20261216.shtml)
+### [2026-12-24](https://tv.cctv.com/lm/xwlb/day/20261224.shtml)
 
-- 习近平继续出席二十国集团领导人第二十一次峰会
-- 习近平出席美国总统举行的晚宴
-- 习近平会见巴西总统
-- 习近平对高校思想政治工作作出重要指示强调 实施新时代立德树人工程 努力培养合格的社会主义建设者和接班人 丁薛祥出席全国高校思想政治工作会议并讲话
-- 央视快评：坚持不懈用党的创新理论铸魂育人
-- 《求是》杂志发表习近平总书记重要文章《扎扎实实建设现代化产业体系》
-- 习近平就塞尔维亚军工厂爆炸事故向塞尔维亚代总统致慰问电
-- 人民日报评论员文章：统筹好近中远期发展——论学习贯彻中央经济工作会议精神
-- 李强在安徽、河南调研
-- 学习贯彻党的二十届五中全会精神中央宣讲团在澳门宣讲
-- 农工党十七届五中全会在京开幕
+- 【新思想引领新征程】富民产业托起乡村幸福生活
+- 韩正会见沙特国王特使、国防大臣哈立德
+- 中共中央办公厅 国务院办公厅印发《关于做好2027年元旦春节期间有关工作的通知》
+- 医保目录谈判药报销超13.5亿人次 为群众减负1.4万亿元
+- 2027年度中国载人航天飞行任务今天公布
+- 【真抓实干·一线见闻】“六张网”建设向集约高效迈进
+- 民革十四届五中全会在京开幕
+- 国务院新闻办举行“新征程上的奋斗者”中外记者见面会
+- 各地多举措应对寒潮天气
+- 中央纪委国家监委公开通报六起违反中央八项规定精神典型问题
 - 国内联播快讯
-- 共享机遇 共创繁荣——国际人士高度评价习近平主席在二十国集团领导人第二十一次峰会上的重要讲话
+- 俄罗斯和乌克兰临时停火开始生效
 - 国际联播快讯
 
-### [2026-12-17](https://tv.cctv.com/lm/xwlb/day/20261217.shtml)
+### [2026-12-25](https://tv.cctv.com/lm/xwlb/day/20261225.shtml)
 
-- 习近平圆满结束出席二十国集团领导人第二十一次峰会
-- 习近平结束出席二十国集团领导人第二十一次峰会回到北京
-- 《习近平谈治国理政》第五卷5种民族文字版出版发行
-- 【新思想引领新征程】我国不断提升农业综合产能和质量效益
-- 实施新时代立德树人工程 努力培养合格的社会主义建设者和接班人——习近平对高校思想政治工作的重要指示引发热烈反响
-- 王沪宁会见中国宋庆龄基金会第九届理事大会全体代表
-- 用电负荷首创冬季新高 各地电力供应平稳有序
-- 总台2027年春晚主题 主标识 吉祥物等发布
+- 中共中央政治局召开民主生活会强调 持之以恒推进全面从严治党 以实际行动迎接党的二十一大胜利召开 中共中央总书记习近平主持会议并发表重要讲话
+- 【学习贯彻党的二十届五中全会精神】深入基层宣讲 推动全会精神走深走实
+- 中共中央组织部下发通知要求 在元旦春节期间开展走访慰问生活困难党员、老党员、老干部活动
+- 各地各部门出台多项关爱举措 保障困难群众温暖过节
+- 今年我国粮食收购达4亿吨 市场运行平稳
+- 2027年更加积极有效的财政政策将着力惠民生增后劲
+- 国家推出30项举措促进民营经济高质量发展
+- 神舟二十四号载人飞行任务满一个月 多项科学实验高效推进
+- 【党旗在基层一线高高飘扬】冰雪橙园里的抢收接力
+- 国务院新闻办举行“新征程上的奋斗者”中外记者见面会
 - 国内联播快讯
-- 凝聚共识谋大势 传递信心展担当——国际人士高度评价习近平主席出席二十国集团领导人第二十一次峰会
-- 国际联播快讯
-
-### [2026-12-18](https://tv.cctv.com/lm/xwlb/day/20261218.shtml)
-
-- 中央农村工作会议在京召开 习近平对做好“三农”工作作出重要指示
-- 人民日报社论：持续筑牢发展基础，推动农业农村现代化
-- 央视快评：强化重农意识 厚植爱农情怀 提高强农本领
-- 中央军委主席习近平签署命令 发布《中外联合军事训练条例》
-- 中央军委主席习近平签署命令 发布《军队卫生条例》
-- 电视专题片《运筹帷幄谋大势 自信从容显担当——习近平主席赴美国出席二十国集团领导人第二十一次峰会纪实》今晚播出
-- 国务院举行宪法宣誓仪式 李强总理监誓
-- 王沪宁主持召开全国政协主席会议
-- 王沪宁将访问越南、柬埔寨
-- 【学习贯彻党的二十届五中全会精神】基层宣讲形式多样 推动全会精神深入人心
-- 《基层卫生健康发展“十五五”规划》发布
-- 今年我国能源生产总量达52亿吨标准煤
-- 工业经济平稳增长 高端制造支撑明显
-- 国内联播快讯
-- 日本政府今天通过新版“安保三文件” “再军事化”动向遭批评
+- 俄乌阶段性停火首日局势总体平稳
 - 国际联播快讯
 
 ## 三、GitHub 本周新建高星项目
 
-- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) ｜ 29810 ★ ｜ The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works w
-- [saadkamal/opensky](https://github.com/saadkamal/opensky) ｜ 5534 ★ ｜ The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice
-- [lymvista/DeskDive](https://github.com/lymvista/DeskDive) ｜ 3059 ★ ｜ Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Ge
-- [anthropics/rattle](https://github.com/anthropics/rattle) ｜ 2360 ★ ｜ 
-- [azakhary/humanoit](https://github.com/azakhary/humanoit) ｜ 2028 ★ ｜ Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and an
-- [SirilLM/siri-llm](https://github.com/SirilLM/siri-llm) ｜ 1998 ★ ｜ Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型
-- [jonathanmuller/NoModem](https://github.com/jonathanmuller/NoModem) ｜ 1513 ★ ｜ LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a 
-- [nexu-io/opentv](https://github.com/nexu-io/opentv) ｜ 1419 ★ ｜ 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click re
-- [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) ｜ 1166 ★ ｜ Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100
-- [51bodila/101-percent-of-astra-6.3](https://github.com/51bodila/101-percent-of-astra-6.3) ｜ 890 ★ ｜ unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install
+- [yetone/alma](https://github.com/yetone/alma) ｜ 4639 ★ ｜ AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
+- [21ar/open-ui](https://github.com/21ar/open-ui) ｜ 4542 ★ ｜ A curated collection of real-world UI interactions, motion patterns, and design guides for designers and devel
+- [cvhris144/uncensored-ai-photo-video-generators](https://github.com/cvhris144/uncensored-ai-photo-video-generators) ｜ 2505 ★ ｜ Completely uncensored AI image & video generator for adults (18+) with natural voice and text. Choose the best
+- [fursonek/smooth](https://github.com/fursonek/smooth) ｜ 1669 ★ ｜ A bar, home panel, Start and window switcher for Windows 11, written in Rust
+- [vunokfertoas/codex-jailbreak](https://github.com/vunokfertoas/codex-jailbreak) ｜ 1576 ★ ｜ Codex 破甲（codex jailbreak）：codex 破甲提示词 / 破甲指令 / 破甲 skill，兼容 codex 破甲 github、codex 破限破甲、codex 接入 deepseek 破甲、gpt
+- [whstudio123/ChipCell](https://github.com/whstudio123/ChipCell) ｜ 1194 ★ ｜ A single-chip LTE base station on ESP32-S31. One microcontroller authenticates a test SIM and serves a web pag
+- [adaptyteam/paywall-expert](https://github.com/adaptyteam/paywall-expert) ｜ 1193 ★ ｜ Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it.
+- [khang99kl/ai-pentest](https://github.com/khang99kl/ai-pentest) ｜ 1177 ★ ｜ AI渗透 是面向授权资产的 Web 安全评估工具包（ShopSec Editable Edition）：被动检查、SPA/JS AST 端点枚举、参数 fuzzing、OpenAPI 测试、验证重放，并导出 HTML/J
+- [qybaihe/skyphone](https://github.com/qybaihe/skyphone) ｜ 1152 ★ ｜ Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realt
+- [taehnkim/webxtract](https://github.com/taehnkim/webxtract) ｜ 916 ★ ｜ 99KB ML model for extracting fields from HTML
 
 ## 四、社会热点
 
-- 关于Chat GPT 的相关问题 ｜ 上榜 27 次 ｜ 1 平台
-- 美股23小时交易12月7日启动：北京时间表与夜盘规则 ｜ 上榜 17 次 ｜ 1 平台
-- 俄美乌谈判陷入停滞，欧洲央行加息预期升温 ｜ 上榜 15 次 ｜ 1 平台
-- 胡塞武装威胁袭击沙特地标，美国对伊制裁力度进一步升级 ｜ 上榜 13 次 ｜ 1 平台
-- 雪中悍刀行 ｜ 上榜 12 次 ｜ 2 平台
+- 伊朗称已突破美国封锁，美联储官员释放进一步加息信号 ｜ 上榜 25 次 ｜ 1 平台
+- 本周看什么 | 最近值得一看的 9 部作品 ｜ 上榜 23 次 ｜ 1 平台
+- 欧洲央行敲定新任行长，日本央行加息预期升温 ｜ 上榜 23 次 ｜ 1 平台
+- 欧洲央行加息25个基点，英国央行暂缓加息 ｜ 上榜 21 次 ｜ 1 平台
+- Bongo Cat ｜ 上榜 17 次 ｜ 2 平台
+- 新聊斋 ｜ 上榜 16 次 ｜ 2 平台
+- 骄阳似我 ｜ 上榜 16 次 ｜ 2 平台
 
-<details><summary>往期已上榜 15 条（已折叠）</summary>
+<details><summary>往期已上榜 13 条（已折叠）</summary>
 
 - 派评 | 近期值得关注的 App ｜ 首次 2026-12-12
 - 伟大的长征 ｜ 首次 2026-12-12
 - 逐玉 ｜ 首次 2026-12-12
+- 胡塞武装威胁袭击沙特地标，美国对伊制裁力度进一步升级 ｜ 首次 2026-12-19
+- 俄美乌谈判陷入停滞，欧洲央行加息预期升温 ｜ 首次 2026-12-19
+- 美股23小时交易12月7日启动：北京时间表与夜盘规则 ｜ 首次 2026-12-19
 - 胡塞武装袭击沙特目标，欧洲能源供应紧张加剧 ｜ 首次 2026-12-12
 - 美国就业市场保持韧性，欧洲能源通胀风险再度升温 ｜ 首次 2026-12-12
 - 特朗普拒绝与伊朗和谈，交易员押注美联储2027年底降息 ｜ 首次 2026-12-12
 - 伊朗警告美国勿重启战争，欧元区能源通胀压力仍待观察 ｜ 首次 2026-12-12
 - 中东局势再现新变数，OPEC+料维持原油产量目标不变 ｜ 首次 2026-12-12
 - 美方重新评估对伊朗军事行动，欧洲央行释放鹰派信号 ｜ 首次 2026-12-12
-- 伊朗不排除进入战时状态，美方考虑对伊朗高层实施定点打击 ｜ 首次 2026-12-12
-- 风生水起 ｜ 首次 2026-12-12
-- 伊朗议长扬言打破封锁，油市供应过剩压力加剧 ｜ 首次 2026-12-12
 - 此刻的生活 ｜ 首次 2026-12-12
-- 兰香如故 ｜ 首次 2026-12-12
-- 多喜一家人 ｜ 首次 2026-12-12
 
 </details>
 
