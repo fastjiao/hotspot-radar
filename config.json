@@ -14,6 +14,7 @@
       "name": "百度热搜",
       "domain": "baidu.com",
       "column": "china",
+      "tier": "social",
       "enabled": true
     },
     {
@@ -21,6 +22,7 @@
       "name": "哔哩哔哩",
       "domain": "bilibili.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -28,6 +30,7 @@
       "name": "抖音",
       "domain": "douyin.com",
       "column": "china",
+      "tier": "social",
       "enabled": true
     },
     {
@@ -35,6 +38,7 @@
       "name": "腾讯视频",
       "domain": "v.qq.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -42,6 +46,7 @@
       "name": "百度贴吧",
       "domain": "tieba.baidu.com",
       "column": "china",
+      "tier": "social",
       "enabled": true
     },
     {
@@ -49,6 +54,7 @@
       "name": "今日头条",
       "domain": "toutiao.com",
       "column": "china",
+      "tier": "social",
       "enabled": true
     },
     {
@@ -56,6 +62,7 @@
       "name": "微博",
       "domain": "weibo.com",
       "column": "china",
+      "tier": "social",
       "enabled": true
     },
     {
@@ -63,6 +70,7 @@
       "name": "爱奇艺",
       "domain": "iqiyi.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -70,6 +78,7 @@
       "name": "虫部落",
       "domain": "chongbuluo.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -77,6 +86,7 @@
       "name": "豆瓣",
       "domain": "douban.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -84,6 +94,7 @@
       "name": "Freebuf",
       "domain": "freebuf.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -91,6 +102,7 @@
       "name": "牛客",
       "domain": "nowcoder.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -98,6 +110,7 @@
       "name": "澎湃新闻",
       "domain": "thepaper.cn",
       "column": "china",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -105,6 +118,7 @@
       "name": "知乎",
       "domain": "zhihu.com",
       "column": "china",
+      "tier": "social",
       "enabled": true
     },
     {
@@ -112,6 +126,7 @@
       "name": "腾讯新闻",
       "domain": "news.qq.com",
       "column": "china",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -119,6 +134,7 @@
       "name": "虫部落",
       "domain": "chongbuluo.com",
       "column": "china",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -126,6 +142,7 @@
       "name": "凤凰网",
       "domain": "ifeng.com",
       "column": "china",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -133,6 +150,7 @@
       "name": "AIHOT",
       "domain": "aihot.news",
       "column": "tech",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -140,6 +158,7 @@
       "name": "Hacker News",
       "domain": "news.ycombinator.com",
       "column": "tech",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -147,6 +166,7 @@
       "name": "IT之家",
       "domain": "ithome.com",
       "column": "tech",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -154,6 +174,7 @@
       "name": "稀土掘金",
       "domain": "juejin.cn",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -161,6 +182,7 @@
       "name": "少数派",
       "domain": "sspai.com",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -168,6 +190,7 @@
       "name": "V2EX",
       "domain": "v2ex.com",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -175,6 +198,7 @@
       "name": "酷安",
       "domain": "coolapk.com",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -182,6 +206,7 @@
       "name": "远景论坛",
       "domain": "bbs.pcbeta.com",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -189,6 +214,7 @@
       "name": "Product Hunt",
       "domain": "producthunt.com",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -196,6 +222,7 @@
       "name": "Solidot",
       "domain": "solidot.org",
       "column": "tech",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -203,6 +230,7 @@
       "name": "Github",
       "domain": "github.com",
       "column": "tech",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -210,6 +238,7 @@
       "name": "财联社",
       "domain": "cls.cn",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -217,6 +246,7 @@
       "name": "财联社",
       "domain": "cls.cn",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -224,6 +254,7 @@
       "name": "法布财经",
       "domain": "fastbull.cn",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -231,6 +262,7 @@
       "name": "法布财经",
       "domain": "fastbull.cn",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -238,6 +270,7 @@
       "name": "金十数据",
       "domain": "jin10.com",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -245,6 +278,7 @@
       "name": "MKTNews",
       "domain": "mktnews.net",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -252,6 +286,7 @@
       "name": "华尔街见闻",
       "domain": "wallstreetcn.com",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -259,6 +294,7 @@
       "name": "华尔街见闻",
       "domain": "wallstreetcn.com",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -266,6 +302,7 @@
       "name": "格隆汇",
       "domain": "gelonghui.com",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -273,6 +310,7 @@
       "name": "财联社",
       "domain": "cls.cn",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -280,6 +318,7 @@
       "name": "华尔街见闻",
       "domain": "wallstreetcn.com",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -287,6 +326,7 @@
       "name": "雪球",
       "domain": "xueqiu.com",
       "column": "finance",
+      "tier": "wire",
       "enabled": true
     },
     {
@@ -294,6 +334,7 @@
       "name": "参考消息",
       "domain": "china.cankaoxiaoxi.com",
       "column": "world",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -301,6 +342,7 @@
       "name": "靠谱新闻",
       "domain": "kaopu.news",
       "column": "world",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -308,6 +350,7 @@
       "name": "Steam",
       "domain": "store.steampowered.com",
       "column": "world",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -315,6 +358,7 @@
       "name": "联合早报",
       "domain": "zaobao.com",
       "column": "world",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -322,6 +366,7 @@
       "name": "卫星通讯社",
       "domain": "sputniknews.cn",
       "column": "world",
+      "tier": "news",
       "enabled": true
     },
     {
@@ -329,6 +374,7 @@
       "name": "虎扑",
       "domain": "hupu.com",
       "column": "sports",
+      "tier": "static",
       "enabled": true
     },
     {
@@ -336,6 +382,7 @@
       "name": "懂球帝",
       "domain": "dongqiudi.com",
       "column": "sports",
+      "tier": "static",
       "enabled": true
     }
   ]

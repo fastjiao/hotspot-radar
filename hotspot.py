@@ -188,7 +188,10 @@ body > .wb-sidebar{max-height:calc(100vh - 96px);overflow:auto;padding-right:4px
  padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .sec-head h2{margin:0;font-family:var(--serif);font-size:23px;font-weight:400;letter-spacing:.04em}
 .sec-head .en{font-style:italic;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-left:10px}
-.sec-head .hint{font-size:11.5px;color:var(--muted)}
+.sec-head .hint{font-size:11.5px;color:var(--muted);text-align:right}
+.sec-head .hint .oldtoggle{display:inline-flex;align-items:center;gap:4px;margin-left:8px;
+ cursor:pointer;user-select:none;color:var(--ink-2)}
+.oldtoggle input{margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:-1px}
 .lede{margin:12px 0 16px;font-size:12.5px;color:var(--muted);line-height:1.8}
 
 /* ---------- 焦点卡片 ---------- */
@@ -237,6 +240,10 @@ details.more li .pl{font-size:10.5px;color:var(--muted);margin-left:6px}
  border:1px solid var(--line);border-radius:999px;white-space:nowrap}
 .row .c{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 .row .b{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.row[data-old="1"]{opacity:.72}
+.oldtag{display:inline-block;margin-right:6px;padding:0 5px;font-size:10px;line-height:1.5;
+ color:var(--muted);background:var(--tint);border:1px solid var(--line);border-radius:3px;
+ vertical-align:.08em;white-space:nowrap}
 .row .cat-dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:7px;
  vertical-align:.22em;background:var(--rule)}
 .row[data-cat=tech] .cat-dot{background:#4a6fa5}

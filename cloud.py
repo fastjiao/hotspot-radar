@@ -191,6 +191,73 @@ def merge_days(start):
     return merged, runs, day_rows, ok_max, fail_names
 
 
+# ---------------------------------------------------------------- 跨天去重（日报）
+# data/daily_seen.json：{标题指纹: 首次出现日期}。日报只把「今天首次出现」
+# 的内容送进焦点 / 要闻；往期已见条目收进「全部条目」折叠区。
+# 首次启用时会从更早的 data/*.json 自动回填，无需手工准备历史。
+
+DAILY_SEEN_PATH = DATA / "daily_seen.json"
+DAILY_SEEN_VERSION = 1
+
+
+def load_daily_seen(day):
+    items, scanned = {}, ""
+    try:
+        doc = json.loads(DAILY_SEEN_PATH.read_text(encoding="utf-8"))
+        items = doc.get("items") or {}
+        scanned = doc.get("scanned") or ""
+    except Exception:
+        pass
+    if scanned < day:
+        for p in sorted(DATA.glob("20??-??-??.json")):
+            if p.stem >= day:
+                continue
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            for title in (d.get("topics") or {}):
+                fp = ev.norm(title)
+                if fp and fp not in items:
+                    items[fp] = p.stem
+        if day > scanned:
+            scanned = day
+    return items, scanned
+
+
+def save_daily_seen(items, scanned):
+    DATA.mkdir(parents=True, exist_ok=True)
+    doc = {"updated": scanned, "version": DAILY_SEEN_VERSION,
+           "items": dict(sorted(items.items()))}
+    DAILY_SEEN_PATH.write_text(json.dumps(doc, ensure_ascii=False,
+                                          separators=(",", ":")),
+                               encoding="utf-8")
+
+
+def split_new_topics(merged, day):
+    """拆出今日首次出现的话题：返回 (new_topics, old_first)。
+
+    old_first: {标题: 首次出现日期}，用于折叠区标注；同一话题当天多轮
+    采集持续在榜仍算今日新增（首次日期 == day）。
+    """
+    items, scanned = load_daily_seen(day)
+    new_topics, old_first = {}, {}
+    for title, t in merged.items():
+        fp = ev.norm(title)
+        if not fp:
+            new_topics[title] = t
+            continue
+        first = items.get(fp)
+        if first is not None and first < day:
+            old_first[title] = first
+        else:
+            new_topics[title] = t
+            if first is None:
+                items[fp] = day
+    save_daily_seen(items, scanned)
+    return new_topics, old_first
+
+
 # ---------------------------------------------------------------- 渲染
 
 def cjk_ratio(s):
@@ -210,7 +277,7 @@ def pick_focus(evs, n=6):
 
 
 
-def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
+def render(merged, evs, runs, start, ok_sources, fail_names, cfg, old_first=None):
     end = now()
     # 日期标签跟着「数据所属的那一天」走，而不是生成时刻：调度延迟时页面会
     # 落到昨天，标题若仍写今天就对不上了。
@@ -223,27 +290,55 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     plats_cfg = [p for p in cfg["platforms"] if p.get("enabled", True)]
     pid2name = dict((p["id"], p["name"]) for p in plats_cfg)
     pid2col = dict((p["id"], p.get("column", "")) for p in plats_cfg)
+    pid2tier = dict((p["id"], p.get("tier", "news")) for p in plats_cfg)
+    old_first = old_first or {}
+    new_count = len(merged) - len(old_first)
+
+    # 要闻门槛：有核心源（news/social）参与，或至少两个非静态平台交叉报道。
+    # 焦点门槛更严：必须有一家权威新闻源 + 跨平台报道（或 4 个核心平台共同
+    # 上榜），避免单条娱乐/游戏热榜和财经快讯占据头条。
+    def _qualified(e):
+        return (e.get("core_platforms", 0) >= 1
+                or e.get("non_static_platforms", 0) >= 2)
+
+    def _focus_ok(e):
+        news = e.get("news_platforms", 0)
+        core = e.get("core_platforms", 0)
+        return ((news >= 1 and core >= 2)
+                or (core >= 1 and e.get("non_static_platforms", 0) >= 3)
+                or core >= 4)
+
+    qualified = [e for e in evs if _qualified(e)]
+    pool = [e for e in qualified if _focus_ok(e)]
+    if len(pool) < 6:
+        have = set(id(e) for e in pool)
+        pool += [e for e in qualified if id(e) not in have]
+    top_events = pick_focus(pool, 6)
+    focus_ids = set(id(e) for e in top_events)
+    # 事件列表只铺热度前 200 个：再往后的事件单条报道数已很弱，
+    # 由「全部条目」兜底，避免页面被重复内容撑到 1MB 以上。
+    rest = [e for e in qualified if id(e) not in focus_ids]
+    # 中文标题优先，英文源（Hacker News / Product Hunt）不该占据要闻前排；
+    # 同一语言里权威新闻源事件排在纯热榜/纯快讯事件前，避免被八卦与快讯刷屏。
+    rest.sort(key=lambda e: (cjk_ratio(e["title"]) < 0.45,
+                             e.get("news_platforms", 0) == 0, -e["score"]))
+    rest_events = rest[:200]
+
     used_pids = Counter()
     for t in merged.values():
         for pid in t.get("pids") or []:
             used_pids[pid] += 1
-    raw = sum(t["count"] for t in merged.values())
     plat_count = len(used_pids)
     cat_count = Counter(e["cat"] for e in evs)
 
-    top_events = pick_focus(evs, 6)
-    focus_titles = set(e["title"] for e in top_events)
-    # 事件列表只铺热度前 200 个：再往后的事件单条报道数已很弱，
-    # 由「全部条目」兜底，避免页面被重复内容撑到 1MB 以上。
-    rest = [e for e in evs if e["title"] not in focus_titles]
-    # 中文标题优先，英文源（Hacker News / Product Hunt）不该占据要闻前排
-    rest.sort(key=lambda e: (cjk_ratio(e["title"]) < 0.45, -e["score"]))
-    rest_events = rest[:200]
-
-    # 平台视图：每个平台当天上榜的条目（按最好榜位取前 6）
+    # 平台视图：只看今日新增，静态源不再占卡片
     by_pid = {}
     for title, t in merged.items():
+        if title in old_first:
+            continue
         for pid in t.get("pids") or []:
+            if pid2tier.get(pid, "news") == "static":
+                continue
             by_pid.setdefault(pid, []).append((t["best"], title, t.get("url", "")))
     for pid in by_pid:
         by_pid[pid].sort()
@@ -251,11 +346,12 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     cats_present = [c for c in ev.CAT_ORDER if cat_count.get(c)]
 
     # 一句话摘要：最热事件 + 覆盖总量
-    if evs:
+    lead_ev = top_events[0] if top_events else (qualified[0] if qualified else None)
+    if lead_ev:
         lead = "今日最受关注的是「%s」，%d 个平台共 %d 条报道。" % (
-            evs[0]["title"], len(evs[0]["platforms"]), len(evs[0]["items"]))
+            lead_ev["title"], len(lead_ev["platforms"]), len(lead_ev["items"]))
     else:
-        lead = "今日暂无足够数据生成摘要，等待下一轮采集。"
+        lead = "今日暂无达到要闻门槛的新事件，等待下一轮采集。"
 
     P = []
     P.append('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">')
@@ -279,7 +375,8 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
 
     P.append('<div class="stats">')
     for label, val in (("覆盖平台", plat_count), ("采集批次", runs),
-                       ("原始条目", raw), ("归并事件", len(evs))):
+                       ("今日新增", new_count), ("要闻事件", len(qualified)),
+                       ("原始条目", len(merged))):
         P.append('<div class="stat"><b>%s</b><span>%s</span></div>' % (val, label))
     P.append('</div>')
 
@@ -331,8 +428,10 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     # ---------------- 今日焦点 ----------------
     P.append('<section id="focus-sec">')
     P.append('<div class="sec-head"><h2>今日焦点<span class="en">Lead</span></h2>'
-             '<span class="hint">跨平台报道合并后排序，而非单条标题的热度</span></div>')
+             '<span class="hint">今日首次上榜 · 核心源交叉或跨平台合并后排序</span></div>')
     P.append('<div class="focus" id="focus">')
+    if not top_events:
+        P.append('<p class="empty">今日暂无达到焦点门槛的新事件。</p>')
     for i, e in enumerate(top_events, 1):
         P.append('<article data-cat="%s" data-pid="%s" data-text="%s">'
                  % (e["cat"], " ".join(e["pids"]), esc(" ".join(e["items"]))))
@@ -347,8 +446,10 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     # ---------------- 事件要闻 ----------------
     P.append('<section id="events-sec">')
     P.append('<div class="sec-head"><h2>事件要闻<span class="en">Events</span></h2>'
-             '<span class="hint">同一件事的多家报道已合并，展开可见全部原始标题</span></div>')
+             '<span class="hint">今日新增、核心源或跨平台报道的事件；展开可见全部原始标题</span></div>')
     P.append('<div id="events">')
+    if not rest_events:
+        P.append('<p class="empty">今日暂无其他达到要闻门槛的新事件。</p>')
     for e in rest_events:
         plats = "、".join(e["platforms"][:3]) + ("…" if len(e["platforms"]) > 3 else "")
         P.append('<div class="event" data-cat="%s" data-pid="%s" data-text="%s" '
@@ -380,18 +481,25 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     rows = sorted(merged.items(), key=lambda kv: (-kv[1]["count"], kv[1]["best"]))
     P.append('<section id="stream-sec">')
     P.append('<div class="sec-head"><h2>全部条目<span class="en">Everything</span></h2>'
-             '<span class="hint">%d 条原始标题 · 点标题直达原文</span></div>' % len(rows))
+             '<span class="hint">今日新增 %d 条 · 往期已见 %d 条 · 点标题直达原文 '
+             '<label class="oldtoggle"><input type="checkbox" id="showold">显示往期</label></span></div>'
+             % (new_count, len(old_first)))
     P.append('<div class="stream" id="stream">')
     for title, t in rows:
-        cat = ev.classify(title, [pid2col.get(p, "") for p in t.get("pids") or []])
-        P.append('<div class="row" data-cat="%s" data-pid="%s" data-count="%d" '
-                 'data-best="%d" data-time="%s">'
-                 % (cat, " ".join(t.get("pids") or []), t["count"], t["best"],
-                    esc(t.get("last", ""))))
+        pids = t.get("pids") or []
+        serious = any(pid2tier.get(p, "news") == "news" for p in pids)
+        cat = ev.classify(title, [pid2col.get(p, "") for p in pids], serious)
+        is_old = title in old_first
+        P.append('<div class="row" data-old="%s" data-cat="%s" data-pid="%s" '
+                 'data-count="%d" data-best="%d" data-time="%s">'
+                 % ("1" if is_old else "0", cat, " ".join(pids), t["count"],
+                    t["best"], esc(t.get("last", ""))))
         # GitHub 仓库的说明补在标题下面一行，省得逐条点开看
         # （国内直连也常打不开，采集时已抓好存在 ext 里）。
-        P.append('<div class="t"><span class="cat-dot"></span>%s%s</div>'
-                 % (link(title, t.get("url", "")), _desc_html(t)))
+        tag = ('<span class="oldtag" title="首次上榜 %s">往期</span>'
+               % esc(old_first[title])) if is_old else ""
+        P.append('<div class="t">%s<span class="cat-dot"></span>%s%s</div>'
+                 % (tag, link(title, t.get("url", "")), _desc_html(t)))
         shown = t["platforms"][:2]
         extra = len(t["platforms"]) - len(shown)
         badges = "".join('<span class="badge">%s</span>' % esc(x) for x in shown)
@@ -409,9 +517,11 @@ def render(merged, evs, runs, start, ok_sources, fail_names, cfg):
     # ---------------- 按平台 ----------------
     P.append('<section id="plats-sec">')
     P.append('<div class="sec-head"><h2>按平台浏览<span class="en">By source</span></h2>'
-             '<span class="hint">每个源当天在聊什么，按栏目分组</span></div>')
+             '<span class="hint">核心 / 财经源今日新增条目，按栏目分组</span></div>')
     for col, col_label in COLUMN_LABEL:
-        ids = [p["id"] for p in plats_cfg if p.get("column") == col and by_pid.get(p["id"])]
+        ids = [p["id"] for p in plats_cfg
+               if p.get("column") == col and p.get("tier", "news") != "static"
+               and by_pid.get(p["id"])]
         if not ids:
             continue
         P.append('<p class="lede">%s</p>' % esc(col_label))
@@ -459,12 +569,13 @@ _SCRIPT = """<script>
   var cards=Array.prototype.slice.call(document.querySelectorAll('#focus article'));
   var rows=Array.prototype.slice.call(document.querySelectorAll('#stream .row'));
   var pcards=Array.prototype.slice.call(document.querySelectorAll('#plats-sec .pcard'));
-  var evShown=20, stShown=60;
+  var evShown=20, stShown=60, showOld=false;
   var evMore=document.getElementById('ev-more');
   var stMore=document.getElementById('st-more');
   var countEl=document.getElementById('count');
   var ptr=document.getElementById('ptr');
   var ppanel=document.getElementById('ppanel');
+  var showOldBox=document.getElementById('showold');
 
   function syncSel(){
     var on=boxes.filter(function(b){return b.checked;});
@@ -514,6 +625,7 @@ _SCRIPT = """<script>
     return (d!==null?d:el.textContent||'').toLowerCase();
   }
   function match(el){
+    if(!showOld && el.getAttribute('data-old')==='1') return false;
     if(state.cat!=='all' && el.getAttribute('data-cat')!==state.cat) return false;
     if(!pidHit(el)) return false;
     if(state.q && textOf(el).indexOf(state.q)<0) return false;
@@ -571,6 +683,8 @@ _SCRIPT = """<script>
   var q=document.getElementById('q');
   if(q){var t; q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){
     state.q=q.value.trim().toLowerCase(); evShown=20; stShown=60; apply();},140);});}
+  if(showOldBox){showOldBox.addEventListener('change',function(){
+    showOld=showOldBox.checked; stShown=60; apply();});}
 
   // ---- 平台复选框：勾选=显示、取消=隐藏、双击=只看该平台 ----
   function reset(){evShown=20; stShown=60;}
@@ -678,17 +792,23 @@ def build(day):
     DATA.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
     merged, runs, _day_rows, ok_sources, fail_names = merge_days(day)
-    pid2col = dict((p["id"], p.get("column", ""))
-                   for p in cfg["platforms"] if p.get("enabled", True))
-    evs = ev.build_events(merged, pid2col)
+    pid2name, pid2col, pid2tier = {}, {}, {}
+    for p in cfg["platforms"]:
+        if p.get("enabled", True):
+            pid2name[p["id"]] = p["name"]
+            pid2col[p["id"]] = p.get("column", "")
+            pid2tier[p["id"]] = p.get("tier", "news")
+    new_topics, old_first = split_new_topics(merged, day)
+    evs = ev.build_events(new_topics, pid2col, pid2tier, pid2name)
     stamp = day.replace("-", "")
     day_file = "day-%s.html" % stamp
     archive.refresh(extra=[("daily", day_file, stamp)])
-    html = render(merged, evs, runs, day, ok_sources, fail_names, cfg)
+    html = render(merged, evs, runs, day, ok_sources, fail_names, cfg, old_first)
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     (DOCS / day_file).write_text(html, encoding="utf-8")
-    print("report: %s / %d topics / %d events / %d runs / day-%s.html %.1f KB" % (
-        day, len(merged), len(evs), runs, stamp, len(html.encode("utf-8")) / 1024.0))
+    print("report: %s / %d topics (%d new) / %d events / %d runs / day-%s.html %.1f KB" % (
+        day, len(merged), len(new_topics), len(evs), runs, stamp,
+        len(html.encode("utf-8")) / 1024.0))
     return day
 
 
